@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A case study of Diurnus, a Flutter vocabulary-learning application designed and developed by Ryan Maule.">
+    <title>Diurnus Case Study — Ryan Maule</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="diurnus.css">
+</head>
+
+<body class="case-study-page">
+    <header class="site-header">
+        <a href="../../#HERO" class="logo" aria-label="Ryan Maule — Home">
+            <img src="../../images/rm-logo.svg" alt="" width="163" height="200">
+        </a>
+
+        <nav class="primary-navigation" aria-label="Primary navigation">
+            <a href="../../#ABOUT">
+                <span class="nav-number">01 /</span>
+                <span class="nav-label">ABOUT</span>
+            </a>
+            <a href="../../#PROJECTS">
+                <span class="nav-number">02 /</span>
+                <span class="nav-label">PROJECTS</span>
+            </a>
+            <a href="../../#CONTACT">
+                <span class="nav-number">03 /</span>
+                <span class="nav-label">CONTACT</span>
+            </a>
+            <a href="../../CV.pdf" target="_blank" rel="noopener noreferrer" id="CV">
+                <span>CV</span>
+                <span class="cv-arrow" aria-hidden="true">↗</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="case-study-main">
+        <section class="case-study-hero" aria-labelledby="case-study-title">
+            <div class="case-study-hero__copy">
+                <p class="case-study-eyebrow">Selected project / Diurnus</p>
+                <h1 id="case-study-title">Diurnus<span aria-hidden="true">.</span></h1>
+                <p class="case-study-tagline">One remarkable word, every day.</p>
+                <p class="case-study-summary">A vocabulary-learning experience exploring passive discovery, thoughtful interface design and AI-assisted development.</p>
+
+                <dl class="case-study-metadata" aria-label="Project details">
+                    <div>
+                        <dt>Role</dt>
+                        <dd>Product Design / UX/UI / AI-assisted Development</dd>
+                    </div>
+                    <div>
+                        <dt>Technology</dt>
+                        <dd>Flutter / Dart / OpenAI Codex</dd>
+                    </div>
+                    <div>
+                        <dt>Platform</dt>
+                        <dd>Android</dd>
+                    </div>
+                    <div>
+                        <dt>Status</dt>
+                        <dd>In Development</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <figure class="case-study-hero__visual">
+                <div class="phone-frame">
+                    <img src="assets/final%20version.png" alt="Diurnus Word of the Day screen showing the word diurnal over a dark bookshelf background">
+                </div>
+                <figcaption>Current Word of the Day experience</figcaption>
+            </figure>
+        </section>
+
+        <nav class="case-study-contents" aria-label="Case study contents">
+            <ol>
+                <li><a href="#original-idea">The original idea</a></li>
+                <li><a href="#design-evolution">Visual exploration and design evolution</a></li>
+                <li><a href="#product-expansion">Expanding the product</a></li>
+                <li><a href="#active-learning">Active learning and game mechanics</a></li>
+                <li><a href="#ai-development">AI-assisted development process</a></li>
+                <li><a href="#current-experience">Current product experience</a></li>
+                <li><a href="#reflection">Reflection and next steps</a></li>
+            </ol>
+        </nav>
+
+        <div class="case-study-sections">
+            <section id="original-idea" class="case-study-section original-idea" aria-labelledby="original-idea-title">
+                <header class="section-heading">
+                    <p class="section-number">01 / The beginning</p>
+                    <h2 id="original-idea-title">It started with a small idea.</h2>
+                </header>
+
+                <div class="original-idea__layout">
+                    <div class="case-study-prose">
+                        <p>Diurnus began as an opportunity to explore two areas of development I wanted to learn more about: cross-platform applications and home-screen widgets.</p>
+                        <p>The inspiration came from noticing a daily affirmations app on someone else's phone. I liked how it presented something positive each day without requiring the user to actively seek it out.</p>
+                        <p>I've always been interested in language, and I wondered whether the same principle could be applied to discovering new words.</p>
+                        <p>The original concept was deliberately simple: one beautifully presented word each day, a single-screen application and a companion home-screen widget.</p>
+                        <p>No intensive lessons or pressure to study. Just the opportunity to learn something new through an everyday interaction.</p>
+                    </div>
+
+                    <blockquote class="original-idea__quote">
+                        <p>A little better,<br>one word at a time.</p>
+                    </blockquote>
+                </div>
+            </section>
+
+            <section id="design-evolution" class="case-study-section design-evolution" aria-labelledby="design-evolution-title">
+                <header class="section-heading design-evolution__heading">
+                    <p class="section-number">02 / Design exploration</p>
+                    <h2 id="design-evolution-title">Finding its identity.</h2>
+                </header>
+
+                <div class="case-study-prose design-evolution__intro">
+                    <p>I began by exploring existing dictionary interfaces and gathering visual inspiration from Pinterest.</p>
+                    <p>One reference stood out for its typography and information hierarchy. I liked how prominently it presented the featured word, but wanted a simpler experience without the additional controls.</p>
+                    <p>My first concept used a white background, serif typography and a minimal interface. It was clean and functional, but I felt it lacked personality.</p>
+                    <p>Introducing a bookshelf photograph gave the application a more distinctive literary atmosphere. From there, I refined the layout, readability, navigation and supporting details as the product evolved.</p>
+                </div>
+
+                <ol class="design-progression" aria-label="Diurnus design progression">
+                    <li class="design-stage">
+                        <figure>
+                            <div class="design-stage__image">
+                                <img src="assets/inspo%201.png" alt="External dictionary interface reference displaying the word contemplate on a dark screen">
+                            </div>
+                            <figcaption>
+                                <p class="design-stage__number">01 / External reference</p>
+                                <h3>Inspiration</h3>
+                                <p>A dictionary-inspired reference with strong typography and a prominent featured word.</p>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="design-stage">
+                        <figure>
+                            <div class="design-stage__image">
+                                <img src="assets/mockup1.png" alt="Early Diurnus concept with a minimal white interface and the word diurnal">
+                            </div>
+                            <figcaption>
+                                <p class="design-stage__number">02 / Early concept</p>
+                                <h3>First concept</h3>
+                                <p>A minimal white interface that established the hierarchy but lacked the personality I wanted.</p>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="design-stage">
+                        <figure>
+                            <div class="design-stage__image">
+                                <img src="assets/mockup%202.png" alt="Early Diurnus concept introducing dark bookshelf photography behind the word diurnal">
+                            </div>
+                            <figcaption>
+                                <p class="design-stage__number">03 / Early concept</p>
+                                <h3>Finding atmosphere</h3>
+                                <p>The introduction of bookshelf photography created a more distinctive literary identity.</p>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="design-stage">
+                        <figure>
+                            <div class="design-stage__image">
+                                <img src="assets/final%20version.png" alt="Implemented Diurnus Android application showing refined navigation, typography and warm gold accents">
+                            </div>
+                            <figcaption>
+                                <p class="design-stage__number">04 / Android implementation</p>
+                                <h3>Refinement</h3>
+                                <p>Clearer tabs, improved readability, warmer accents and additional details as the product evolved.</p>
+                            </figcaption>
+                        </figure>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="product-expansion" class="case-study-section" aria-labelledby="product-expansion-title">
+                <p class="section-number">03</p>
+                <h2 id="product-expansion-title">Expanding the product</h2>
+            </section>
+
+            <section id="active-learning" class="case-study-section" aria-labelledby="active-learning-title">
+                <p class="section-number">04</p>
+                <h2 id="active-learning-title">Active learning and game mechanics</h2>
+            </section>
+
+            <section id="ai-development" class="case-study-section" aria-labelledby="ai-development-title">
+                <p class="section-number">05</p>
+                <h2 id="ai-development-title">AI-assisted development process</h2>
+            </section>
+
+            <section id="current-experience" class="case-study-section" aria-labelledby="current-experience-title">
+                <p class="section-number">06</p>
+                <h2 id="current-experience-title">Current product experience</h2>
+            </section>
+
+            <section id="reflection" class="case-study-section" aria-labelledby="reflection-title">
+                <p class="section-number">07</p>
+                <h2 id="reflection-title">Reflection and next steps</h2>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer case-study-footer">
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-intro">
+                    <h2>Let's connect.</h2>
+                    <p>Find me elsewhere on the internet.</p>
+                </div>
+                <nav class="footer-socials" aria-label="Social links">
+                    <a href="https://github.com/ryanDMaule" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/ryan-maule" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="mailto:ryandmaule@gmail.com">Email</a>
+                </nav>
+            </div>
+            <div class="footer-divider" aria-hidden="true"></div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ryan Maule</p>
+                <p>Designed &amp; built by me.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
