@@ -8,6 +8,7 @@
     <title>Diurnus Case Study — Ryan Maule</title>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="diurnus.css">
+    <script defer src="diurnus.js"></script>
 </head>
 
 <body class="case-study-page">
@@ -100,8 +101,8 @@
                         <p>No intensive lessons or pressure to study. Just the opportunity to learn something new through an everyday interaction.</p>
                     </div>
 
-                    <blockquote class="original-idea__quote">
-                        <p>A little better,<br>one word at a time.</p>
+                    <blockquote class="original-idea__quote" data-motion-quote>
+                        <p><span>A little better,</span><br><span>one word at a time.</span></p>
                     </blockquote>
                 </div>
             </section>
@@ -261,24 +262,277 @@
                 </div>
             </section>
 
-            <section id="active-learning" class="case-study-section" aria-labelledby="active-learning-title">
-                <p class="section-number">04</p>
-                <h2 id="active-learning-title">Active learning and game mechanics</h2>
+            <section id="active-learning" class="case-study-section learning-play" aria-labelledby="active-learning-title">
+                <header class="section-heading learning-play__heading">
+                    <p class="section-number">04 / Learning through play</p>
+                    <h2 id="active-learning-title">What if discovering a word was only the beginning?</h2>
+                </header>
+
+                <div class="case-study-prose learning-play__narrative">
+                    <p>While studying for something unrelated to Diurnus, I started using Quizlet and found myself enjoying its game-based learning mechanics.</p>
+                    <p>Matching terms with definitions felt intuitive, engaging and surprisingly well suited to vocabulary learning.</p>
+                    <p>I began wondering how I could adapt those interactions to Diurnus.</p>
+                    <p>The original philosophy was deliberately passive: discover one remarkable word each day, without the expectation of sitting down to study.</p>
+                    <p>I didn't want to abandon that idea. Instead, I saw an opportunity to complement it.</p>
+                    <p>For users who wanted to go further, matching and recall games could provide a more active way to engage with vocabulary.</p>
+                    <p>The daily word would remain the heart of the application. The games would be entirely optional.</p>
+                </div>
+
+                <div class="game-mechanics" aria-label="Recall and Match interaction comparison">
+                    <div class="game-mechanics__notes">
+                        <p class="game-mechanics__eyebrow">Two interaction styles</p>
+
+                        <div class="game-mechanic-note">
+                            <p class="game-mechanic-note__number">01</p>
+                            <h3>Recall</h3>
+                            <p>Start with a definition, then identify the word it describes. A focused prompt turns recognition into an active choice.</p>
+                        </div>
+
+                        <div class="game-mechanic-note">
+                            <p class="game-mechanic-note__number">02</p>
+                            <h3>Match</h3>
+                            <p>Connect words and definitions across the board. The same vocabulary becomes a more spatial, comparative interaction.</p>
+                        </div>
+                    </div>
+
+                    <figure class="game-screen game-screen--match">
+                        <img src="assets/recall%20match.png" alt="Diurnus Match game presenting vocabulary words and definitions to pair together">
+                        <figcaption>Match / Pair words with definitions</figcaption>
+                    </figure>
+
+                    <figure class="game-screen game-screen--recall">
+                        <img src="assets/recall.png" alt="Diurnus Recall game asking the player to select the word described by a definition">
+                        <figcaption>Recall / Identify the word</figcaption>
+                    </figure>
+                </div>
+
+                <blockquote class="learning-play__quote" data-motion-quote>
+                    <p><span>The aim wasn't to replace passive learning,</span> <span>but to make active learning available when users wanted it.</span></p>
+                </blockquote>
+
+                <section class="pro-exploration" aria-labelledby="pro-exploration-title">
+                    <div class="pro-exploration__heading">
+                        <p class="section-number">Exploring a Pro model</p>
+                        <h3 id="pro-exploration-title">Creating value beyond the free experience.</h3>
+                    </div>
+
+                    <div class="case-study-prose pro-exploration__body">
+                        <p>For much of Diurnus's development, I explored the possibility of introducing a paid Pro tier.</p>
+                        <p>Chess.com was one of the applications that influenced my thinking. I liked the idea of offering a useful free experience while reserving some additional functionality for users who wanted more.</p>
+                        <p>I applied that thinking to Diurnus by exploring premium variations of the learning games.</p>
+                        <p>The intention was to create meaningful additional value without making the core Word of the Day experience feel incomplete.</p>
+                        <p>This was part of my product and monetisation exploration, rather than a validated commercial model.</p>
+                    </div>
+                </section>
             </section>
 
-            <section id="ai-development" class="case-study-section" aria-labelledby="ai-development-title">
-                <p class="section-number">05</p>
-                <h2 id="ai-development-title">AI-assisted development process</h2>
+            <section id="ai-development" class="case-study-section ai-development" aria-labelledby="ai-development-title">
+                <header class="section-heading ai-development__heading">
+                    <p class="section-number">05 / Development approach</p>
+                    <h2 id="ai-development-title">Building with AI.<br>Designing with intention.</h2>
+                </header>
+
+                <div class="case-study-prose ai-development__narrative">
+                    <p>Diurnus was developed primarily using OpenAI Codex, which generated most of the application's code.</p>
+                    <p>Having worked in software development before, I was interested in exploring a different approach to building a product: spending more time on its design, behaviour and overall experience while using AI to accelerate implementation.</p>
+                    <p>My role centred on defining the product vision, designing the interface, establishing feature requirements and testing the results.</p>
+                    <p>For each feature, I would explain the behaviour I wanted, work with Codex to implement it, then test the application myself.</p>
+                    <p>Much of my feedback came from using the product. I evaluated its appearance, interactions and overall feel, refining the requirements whenever something didn't meet my expectations.</p>
+                    <p>When implementation became difficult, I sometimes inspected the underlying code or suggested alternative technical approaches. However, I generally delegated the coding decisions to Codex.</p>
+                    <p>This iterative process allowed me to build an application with a much broader scope than I could realistically have developed independently in the same timeframe.</p>
+                    <p>It also reinforced something I'd been discovering about my own interests: while I enjoy software development, I'm particularly drawn to deciding what a product should do, how it should work and how people experience it.</p>
+                </div>
+
+                <figure class="development-workflow" aria-labelledby="development-workflow-title">
+                    <figcaption id="development-workflow-title">
+                        <span>Working method</span>
+                        An iterative product-development cycle
+                    </figcaption>
+
+                    <ol class="development-cycle">
+                        <li>
+                            <p class="development-cycle__number">01</p>
+                            <h3>Define</h3>
+                            <p>Establish the feature idea and requirements.</p>
+                        </li>
+                        <li>
+                            <p class="development-cycle__number">02</p>
+                            <h3>Design</h3>
+                            <p>Determine the interface and intended behaviour.</p>
+                        </li>
+                        <li>
+                            <p class="development-cycle__number">03</p>
+                            <h3>Build</h3>
+                            <p>Direct Codex to generate or modify the implementation.</p>
+                        </li>
+                        <li>
+                            <p class="development-cycle__number">04</p>
+                            <h3>Test</h3>
+                            <p>Evaluate the application through hands-on use.</p>
+                        </li>
+                        <li>
+                            <p class="development-cycle__number">05</p>
+                            <h3>Refine</h3>
+                            <p>Identify issues, adjust requirements and iterate.</p>
+                        </li>
+                    </ol>
+
+                    <p class="development-workflow__loop"><span>Refine → Define</span> Each pass informs the next.</p>
+                </figure>
+
+                <blockquote class="ai-development__statement">
+                    <p>AI accelerated the implementation. <span>The product decisions remained mine.</span></p>
+                </blockquote>
+
+                <section class="approach-reflection" aria-labelledby="approach-reflection-title">
+                    <div class="approach-reflection__heading">
+                        <p class="section-number">What this approach taught me</p>
+                        <h3 id="approach-reflection-title">More room to experiment.</h3>
+                    </div>
+
+                    <div class="case-study-prose approach-reflection__body">
+                        <p>Using AI-assisted development gave me the freedom to explore ideas and iterate on features more quickly than I could have done alone.</p>
+                        <p>It also made me more conscious of the importance of communicating requirements clearly and evaluating the results carefully.</p>
+                        <p>My testing focused primarily on usability, visual consistency and whether features behaved as intended.</p>
+                        <p>I recognise that this isn't a substitute for comprehensive technical review or testing with a wider audience. Those are areas I would want to strengthen as the application moves closer to release.</p>
+                        <p>For me, the most valuable outcome was discovering how much I enjoy the product-design side of development.</p>
+                    </div>
+                </section>
             </section>
 
-            <section id="current-experience" class="case-study-section" aria-labelledby="current-experience-title">
-                <p class="section-number">06</p>
-                <h2 id="current-experience-title">Current product experience</h2>
+            <section id="current-experience" class="case-study-section product-today" aria-labelledby="current-experience-title">
+                <header class="section-heading product-today__heading">
+                    <p class="section-number">06 / The product today</p>
+                    <h2 id="current-experience-title">From a single screen to something more.</h2>
+                </header>
+
+                <div class="case-study-prose product-today__narrative">
+                    <p>What began as a simple experiment with Flutter and home-screen widgets has grown into a much broader vocabulary-learning application.</p>
+                    <p>Diurnus now brings together daily word discovery, personalisation, saved collections, an archive of previously featured words and optional learning games.</p>
+                    <p>Despite the expanding functionality, I've tried to preserve the original philosophy: learning something new shouldn't have to feel like studying.</p>
+                    <p>The daily word remains at the centre of the experience, with additional features available for users who want to explore further.</p>
+                </div>
+
+                <div class="product-today__gallery" aria-label="Current Diurnus interface">
+                    <figure class="product-today__screen product-today__screen--primary">
+                        <img src="assets/final%20version.png" alt="Current Diurnus Word of the Day screen showing the word diurnal over a dark bookshelf background">
+                        <figcaption>Word of the Day / Primary experience</figcaption>
+                    </figure>
+
+                    <figure class="product-today__screen product-today__screen--alternate">
+                        <img src="assets/alt%20home.png" alt="Alternative Diurnus Word of the Day appearance using a light library background">
+                        <figcaption>Alternative appearance</figcaption>
+                    </figure>
+
+                    <figure class="product-today__screen product-today__screen--lexicon">
+                        <img src="assets/my%20lexicon.png" alt="Diurnus My Lexicon screen containing a personal collection of saved words">
+                        <figcaption>My Lexicon</figcaption>
+                    </figure>
+
+                    <figure class="product-today__screen product-today__screen--match">
+                        <img src="assets/recall%20match.png" alt="Diurnus Match game presenting words and definitions to pair together">
+                        <figcaption>Match</figcaption>
+                    </figure>
+                </div>
+
+                <section class="project-status" aria-labelledby="project-status-title">
+                    <div class="project-status__heading">
+                        <p class="section-number">Current status</p>
+                        <h3 id="project-status-title">Where things stand.</h3>
+                    </div>
+
+                    <dl class="project-status__details">
+                        <div>
+                            <dt>Platform</dt>
+                            <dd>Android</dd>
+                        </div>
+                        <div>
+                            <dt>Development</dt>
+                            <dd>Ongoing</dd>
+                        </div>
+                        <div>
+                            <dt>Testing</dt>
+                            <dd>Primarily self-directed</dd>
+                        </div>
+                        <div>
+                            <dt>iOS</dt>
+                            <dd>Planned; deployment and testing not yet completed</dd>
+                        </div>
+                    </dl>
+                </section>
             </section>
 
-            <section id="reflection" class="case-study-section" aria-labelledby="reflection-title">
-                <p class="section-number">07</p>
-                <h2 id="reflection-title">Reflection and next steps</h2>
+            <section id="reflection" class="case-study-section case-study-reflection" aria-labelledby="reflection-title">
+                <header class="section-heading case-study-reflection__heading">
+                    <p class="section-number">07 / Reflection &amp; what's next</p>
+                    <h2 id="reflection-title">A small idea that changed how I want to work.</h2>
+                </header>
+
+                <div class="case-study-prose case-study-reflection__narrative">
+                    <p>Looking back, Diurnus became a much larger project than I originally imagined.</p>
+                    <p>What started as an experiment with Flutter and home-screen widgets gradually developed into an application with personalisation, saved collections, an archive and interactive learning games.</p>
+                    <p>I'm pleased with how far the project has come, particularly because its scope evolved naturally as I discovered new opportunities to improve the experience.</p>
+                    <p>If I'd known from the beginning what Diurnus would eventually become, I might have approached the overall design and structure differently.</p>
+                    <p>Having a clearer picture of the complete experience upfront could have helped me make some decisions earlier and avoid revisiting parts of the application as its scope expanded.</p>
+                    <p>At the same time, the original idea was much smaller. I don't think it would have made sense to plan every eventual feature before I'd even established whether I enjoyed building the initial concept.</p>
+                    <p>That balance between planning and experimentation is one of the most valuable things I've taken away from the project.</p>
+                </div>
+
+                <blockquote class="case-study-reflection__statement" data-motion-quote>
+                    <p><span>I enjoyed building the application, but I found myself even more interested in deciding</span> <span>what it should become.</span></p>
+                </blockquote>
+
+                <section class="reflection-review" aria-labelledby="reflection-review-title">
+                    <div class="reflection-review__heading">
+                        <p class="section-number">Looking back</p>
+                        <h3 id="reflection-review-title">What I'd approach differently.</h3>
+                    </div>
+
+                    <ol class="reflection-review__list">
+                        <li>
+                            <p class="reflection-review__number">01</p>
+                            <div>
+                                <h4>Earlier design planning</h4>
+                                <p>With a better understanding of the eventual scope, I would spend more time establishing a coherent design system and anticipating how new features would fit together.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <p class="reflection-review__number">02</p>
+                            <div>
+                                <h4>Broader testing</h4>
+                                <p>Most testing has been performed by me on Android. Testing with other people and devices would help reveal usability issues and assumptions that my own familiarity with the application might hide.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <p class="reflection-review__number">03</p>
+                            <div>
+                                <h4>Technical confidence</h4>
+                                <p>AI-assisted development accelerated implementation, but I would want to strengthen technical review, automated testing and release readiness before presenting the application as a production-ready product.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section class="road-ahead" aria-labelledby="road-ahead-title">
+                    <div class="road-ahead__heading">
+                        <p class="section-number">The road ahead</p>
+                        <h3 id="road-ahead-title">Still evolving.</h3>
+                    </div>
+
+                    <div class="case-study-prose road-ahead__body">
+                        <p>Diurnus remains an active personal project.</p>
+                        <p>My immediate focus is continuing to refine the Android experience, improve reliability and prepare the application for release.</p>
+                        <p>I also intend to bring Diurnus to iOS, taking advantage of Flutter's cross-platform capabilities while ensuring the experience works appropriately on each platform.</p>
+                        <p>Beyond the application itself, Diurnus has helped clarify the kind of work I want to pursue.</p>
+                        <p>I've enjoyed combining design, problem-solving, experimentation and technical understanding to shape a product from its earliest concept.</p>
+                        <p>It's an experience I want to build on as I continue moving towards product design.</p>
+                    </div>
+                </section>
+
+                <div class="case-study-closing">
+                    <p data-motion-closing><span>One remarkable word,</span><br><span>every day.</span></p>
+                    <a href="../../#PROJECTS">← Back to selected work</a>
+                </div>
             </section>
         </div>
     </main>
