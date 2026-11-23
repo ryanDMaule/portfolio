@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Corner Pocket — a native Android pool statistics application designed and developed by Ryan Maule.">
+    <title>Corner Pocket Case Study — Ryan Maule</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="corner-pocket.css">
+    <script defer src="corner-pocket.js"></script>
+</head>
+
+<body class="corner-pocket-page">
+    <header class="site-header">
+        <a href="../../#HERO" class="logo" aria-label="Ryan Maule — Home">
+            <img src="../../images/rm-logo.svg" alt="" width="163" height="200">
+        </a>
+
+        <nav class="primary-navigation" aria-label="Primary navigation">
+            <a href="../../#ABOUT">
+                <span class="nav-number">01 /</span>
+                <span class="nav-label">ABOUT</span>
+            </a>
+            <a href="../../#PROJECTS">
+                <span class="nav-number">02 /</span>
+                <span class="nav-label">PROJECTS</span>
+            </a>
+            <a href="../../#CONTACT">
+                <span class="nav-number">03 /</span>
+                <span class="nav-label">CONTACT</span>
+            </a>
+            <a href="../../CV.pdf" target="_blank" rel="noopener noreferrer" id="CV">
+                <span>CV</span>
+                <span class="cv-arrow" aria-hidden="true">↗</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="corner-pocket-main">
+        <section class="corner-pocket-hero" aria-labelledby="corner-pocket-title">
+            <div class="hero-copy">
+                <p class="hero-eyebrow">Product design / Native Android</p>
+                <h1 id="corner-pocket-title">
+                    <span>Corner</span>
+                    <span class="title-outline">Pocket<span class="title-stop" aria-hidden="true">.</span></span>
+                </h1>
+
+                <div class="hero-introduction">
+                    <p class="hero-tagline">Maximum insight.<br>Minimum input.</p>
+                    <div class="hero-description">
+                        <p>Corner Pocket is a native Android application designed to track detailed pool statistics without interrupting the game itself.</p>
+                        <p>The concept was built around a simple principle: set up a match, put the phone away, enjoy the game, then record a handful of details afterwards.</p>
+                        <p>By collecting a small number of meaningful inputs, the application can build a richer picture of performance, rivalries and playing habits over time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <figure class="hero-screens" aria-label="Corner Pocket Android application screens">
+                <div class="screen screen--history">
+                    <img src="../../images/corner-pocket/cp-6.png" alt="Corner Pocket match history screen" width="332" height="720">
+                </div>
+                <div class="screen screen--home">
+                    <img src="../../images/corner-pocket/cp-1.png" alt="Corner Pocket home screen with play, history and statistics options" width="332" height="720">
+                </div>
+                <div class="screen screen--stats">
+                    <img src="../../images/corner-pocket/cp-7.png" alt="Corner Pocket player statistics screen" width="332" height="720">
+                </div>
+                <figcaption>01—03 / Selected application screens</figcaption>
+            </figure>
+
+            <dl class="project-metadata" aria-label="Project details">
+                <div>
+                    <dt>Project</dt>
+                    <dd>Corner Pocket</dd>
+                </div>
+                <div>
+                    <dt>Role</dt>
+                    <dd>Independent product design and Android development</dd>
+                </div>
+                <div>
+                    <dt>Platform</dt>
+                    <dd>Android</dd>
+                </div>
+                <div>
+                    <dt>Technology</dt>
+                    <dd>Kotlin, XML, Realm</dd>
+                </div>
+                <div>
+                    <dt>Focus</dt>
+                    <dd>Interaction design, statistics, usability</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="challenge-section" aria-labelledby="challenge-title">
+            <header class="challenge-heading" data-challenge-reveal>
+                <p class="section-eyebrow">02 / The challenge</p>
+                <h2 id="challenge-title">Maximum insight.<br><span>Minimum input.</span></h2>
+            </header>
+
+            <div class="challenge-narrative">
+                <div class="challenge-lead" data-challenge-reveal>
+                    <p>Corner Pocket began with a question: how much could I learn about someone's pool performance without requiring them to manually record every shot?</p>
+                    <p>I wanted to build an application capable of tracking detailed statistics while demanding as little attention from players as possible.</p>
+                    <p class="physical-first">The physical game always had to come first.</p>
+                </div>
+
+                <div class="challenge-body" data-challenge-reveal>
+                    <p>My approach was to identify statistics that I thought players would find interesting and realistically possible to capture. From there, I determined which information the application would need to collect.</p>
+                    <p>The result was a deliberately lightweight interaction: set up a match, put the phone away while playing, then answer a handful of questions once the game was finished.</p>
+                    <p>The challenge was to collect enough information to generate meaningful statistics without turning a casual game of pool into a data-entry exercise.</p>
+                </div>
+            </div>
+
+            <p class="editorial-statement" data-challenge-reveal>
+                <span>The best part</span>
+                <span>of the app is when</span>
+                <span>you're <em>not using it.</em></span>
+            </p>
+
+            <div class="interaction-concept" aria-labelledby="interaction-title">
+                <div class="interaction-intro" data-challenge-reveal>
+                    <p class="section-eyebrow">The intended experience</p>
+                    <h3 id="interaction-title">Three moments.<br>One uninterrupted game.</h3>
+                </div>
+
+                <ol class="interaction-stages">
+                    <li class="interaction-stage interaction-stage--setup" data-challenge-stage>
+                        <div class="stage-marker" aria-hidden="true">
+                            <span>01</span>
+                            <i></i>
+                        </div>
+                        <p class="stage-label">01 / Set up</p>
+                        <h4>Choose the game.</h4>
+                        <p>Select the opponent, game type and who breaks.</p>
+                    </li>
+
+                    <li class="interaction-stage interaction-stage--play" data-challenge-stage>
+                        <div class="stage-absence" aria-hidden="true">
+                            <span>00</span>
+                            <small>Inputs required</small>
+                        </div>
+                        <p class="stage-label">02 / Play</p>
+                        <h4>Phone away.</h4>
+                        <p>Put the phone away and enjoy the physical game without needing to interact with the application.</p>
+                    </li>
+
+                    <li class="interaction-stage interaction-stage--review" data-challenge-stage>
+                        <div class="stage-marker" aria-hidden="true">
+                            <i></i>
+                            <span>03</span>
+                        </div>
+                        <p class="stage-label">03 / Review</p>
+                        <h4>Capture what mattered.</h4>
+                        <p>Record the result and a few key details after the game.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <aside class="design-insight" aria-label="Design insight" data-challenge-reveal>
+                <p class="section-eyebrow">Design insight</p>
+                <p>The aim wasn't to maximise time spent in the app. <span>It was to make the time spent using it worthwhile.</span></p>
+            </aside>
+        </section>
+
+        <section class="experience-section" aria-labelledby="experience-title">
+            <div class="experience-heading" data-experience-reveal>
+                <p class="section-eyebrow">03 / Designing the experience</p>
+                <h2 id="experience-title">Less navigation.<br><span>More play.</span></h2>
+            </div>
+
+            <div class="experience-introduction" data-experience-reveal>
+                <p>The central interaction in Corner Pocket is recording a game. That meant the experience needed to be straightforward from the moment someone opened the application.</p>
+                <p>I wanted players to spend as little time navigating menus and entering information as possible, while still capturing everything necessary to generate meaningful statistics.</p>
+            </div>
+
+            <article class="experience-part menu-redesign" aria-labelledby="menu-redesign-title">
+                <div class="experience-part__heading" data-experience-reveal>
+                    <p class="part-number">01 / Rethinking the main menu</p>
+                    <h3 id="menu-redesign-title">Making the next game the obvious choice.</h3>
+                </div>
+
+                <div class="experience-copy" data-experience-reveal>
+                    <p>My earliest designs followed a conventional mobile application structure, using bottom navigation to switch between playing, statistics and game history.</p>
+                    <p>As the project developed, I reconsidered whether that was the right approach.</p>
+                    <p>Starting a game was Corner Pocket's primary action, and I wanted it to be immediately accessible.</p>
+                    <p>I moved towards a more traditional video-game-inspired main menu, giving the Play Game action much greater visual prominence while keeping statistics, history and opponent management easy to find.</p>
+                    <p>The revised structure also felt more appropriate for an application centred around playing a game rather than a conventional productivity tool.</p>
+                </div>
+
+                <div class="menu-comparison" aria-label="Corner Pocket main menu design comparison">
+                    <figure class="comparison-screen comparison-screen--before" data-experience-screen>
+                        <div class="app-screen-frame app-screen-frame--original">
+                            <img src="assets/home-original.png" alt="Original Corner Pocket home screen with neon logo, Start Game button and bottom navigation" width="860" height="1864">
+                        </div>
+                        <figcaption>
+                            <span>Before</span>
+                            <p>Bottom navigation and a logo-led home screen.</p>
+                        </figcaption>
+                    </figure>
+
+                    <div class="comparison-shift" aria-hidden="true">
+                        <span>Primary action</span>
+                        <i></i>
+                    </div>
+
+                    <figure class="comparison-screen comparison-screen--after" data-experience-screen>
+                        <div class="app-screen-frame">
+                            <img src="../../images/corner-pocket/cp-1.png" alt="Later Corner Pocket Android home screen with a greeting and prominent Play Game action" width="332" height="720">
+                        </div>
+                        <figcaption>
+                            <span>After</span>
+                            <p>Play Game becomes the immediate focal point.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="game-first-statement" data-experience-reveal>
+                    <p>The game<br><span>comes first.</span></p>
+                    <p>The redesign was intended to reduce navigation friction and make the application's primary purpose immediately clear.</p>
+                </div>
+            </article>
+
+            <article class="experience-part game-flow" aria-labelledby="game-flow-title">
+                <div class="experience-part__heading" data-experience-reveal>
+                    <p class="part-number">02 / Designing the game-recording flow</p>
+                    <h3 id="game-flow-title">Built around the game, not the screen.</h3>
+                </div>
+
+                <div class="experience-copy experience-copy--flow" data-experience-reveal>
+                    <p>Once a player started recording a game, the experience followed a deliberately simple structure.</p>
+                    <p>First, they selected an opponent, chose whether they were playing English or American pool, and identified who would break.</p>
+                    <p>The application could then be put aside while the physical game took place.</p>
+                    <p>When the game finished, players returned to record the winner and a few additional details about the result.</p>
+                    <p>I explored different arrangements for these interactions in Figma, including separate review screens and more consolidated layouts.</p>
+                    <p>The goal was to keep the process understandable while avoiding unnecessary interaction.</p>
+                </div>
+
+                <ol class="game-flow-sequence" aria-label="Corner Pocket game-recording sequence">
+                    <li class="flow-step flow-step--setup" data-experience-screen>
+                        <div class="flow-step__heading">
+                            <span>01</span>
+                            <div>
+                                <p>Setup</p>
+                                <small>Opponent / Game / Break</small>
+                            </div>
+                        </div>
+                        <div class="setup-screens" aria-label="Setup screen examples">
+                            <figure class="app-screen-frame">
+                                <img src="../../images/corner-pocket/cp-2.png" alt="Corner Pocket opponent selection screen" width="332" height="720">
+                            </figure>
+                            <figure class="app-screen-frame">
+                                <img src="../../images/corner-pocket/cp-3.png" alt="Corner Pocket pool game type selection screen" width="332" height="720">
+                            </figure>
+                            <figure class="app-screen-frame">
+                                <img src="assets/break-selection.png" alt="Corner Pocket Break Selection screen for choosing which opponent breaks or selecting a random break" width="2160" height="4680">
+                            </figure>
+                        </div>
+                        <p class="flow-step__note">Recording who broke makes it possible to build break-related performance statistics from the saved match.</p>
+                    </li>
+
+                    <li class="flow-step flow-step--play" data-experience-screen>
+                        <div class="flow-step__heading">
+                            <span>02</span>
+                            <div>
+                                <p>Play</p>
+                                <small>Game timer / No input</small>
+                            </div>
+                        </div>
+                        <div class="play-screen-feature">
+                            <figure class="app-screen-frame app-screen-frame--underway">
+                                <img src="assets/game-underway.png" alt="Corner Pocket Game Underway screen showing the players, Finish Game action and running timer" width="2160" height="4680">
+                            </figure>
+                            <div class="play-screen-feature__copy">
+                                <p><strong>00</strong> interactions required</p>
+                                <p>Players can lock their phones and continue playing. The timer keeps running until they return to finish the game.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="flow-step flow-step--review" data-experience-screen>
+                        <div class="flow-step__heading">
+                            <span>03</span>
+                            <div>
+                                <p>Review</p>
+                                <small>Winner / Method / Balls</small>
+                            </div>
+                        </div>
+                        <div class="review-screens">
+                            <figure>
+                                <div class="app-screen-frame">
+                                    <img src="../../images/corner-pocket/cp-4.png" alt="Corner Pocket post-game review screen for recording the winner, method of victory and balls played" width="332" height="720">
+                                </div>
+                                <figcaption>Post-game questions</figcaption>
+                            </figure>
+                            <figure>
+                                <div class="app-screen-frame">
+                                    <img src="assets/game-details-complete.png" alt="Completed Corner Pocket Game Details screen showing duration, winner, break information, balls played and head-to-head record" width="2160" height="4680">
+                                </div>
+                                <figcaption>Saved game record</figcaption>
+                            </figure>
+                        </div>
+                        <p class="flow-step__note">Once the result and relevant details are entered, the match becomes a saved record that can be revisited through Game History.</p>
+                    </li>
+                </ol>
+
+                <aside class="flow-insight" aria-label="Game flow design insight" data-experience-reveal>
+                    <p>The application was designed around the moments <span>before and after</span> a game, not the time spent playing it.</p>
+                </aside>
+            </article>
+        </section>
+
+        <section class="data-section" aria-labelledby="data-title">
+            <div class="data-heading" data-data-reveal>
+                <p class="section-eyebrow">04 / Making data useful</p>
+                <h2 id="data-title">A few inputs.<br><span>A bigger picture.</span></h2>
+            </div>
+
+            <div class="data-introduction" data-data-reveal>
+                <p>Before designing the game-recording experience, I made a list of statistics that I thought players would find interesting and realistically possible to capture.</p>
+                <p>From there, I worked backwards to determine what information the application would need to collect.</p>
+                <p>Rather than tracking every shot, Corner Pocket records a small number of key details around each game. Those individual records can then contribute to a much broader picture of performance over time.</p>
+                <p>The challenge was to make the small amount of effort involved in recording a game feel worthwhile.</p>
+            </div>
+
+            <article class="data-part input-insight" aria-labelledby="input-insight-title">
+                <div class="data-part__heading" data-data-reveal>
+                    <p class="part-number">01 / From records to statistics</p>
+                    <h3 id="input-insight-title">Collect less.<br>Understand more.</h3>
+                </div>
+
+                <div class="input-insight-map" data-data-map>
+                    <div class="recorded-inputs">
+                        <p class="map-label">Recorded each game</p>
+                        <strong>07</strong>
+                        <ul>
+                            <li>Opponent</li>
+                            <li>English or American pool</li>
+                            <li>Who broke</li>
+                            <li>Game duration</li>
+                            <li>Winner</li>
+                            <li>Method of victory</li>
+                            <li>Ball colour or type, where applicable</li>
+                        </ul>
+                    </div>
+
+                    <div class="data-accumulation" aria-hidden="true">
+                        <span>One record</span>
+                        <i></i>
+                        <span>Over time</span>
+                    </div>
+
+                    <div class="resulting-insights">
+                        <p class="map-label">Made visible over time</p>
+                        <strong>→</strong>
+                        <ul>
+                            <li>Total games, wins and losses</li>
+                            <li>Win percentages and recent form</li>
+                            <li>Average game duration</li>
+                            <li>Breaking versus not breaking</li>
+                            <li>Ball colour or type results</li>
+                            <li>Head-to-head opponent records</li>
+                            <li>English and American comparisons</li>
+                        </ul>
+                        <p class="map-note">The comparisons become more meaningful as more games are recorded, and not every statistic applies identically to both game types.</p>
+                    </div>
+                </div>
+
+                <p class="data-value-statement" data-data-reveal>
+                    <span>The value is in</span>
+                    <span>what the data <em>becomes.</em></span>
+                </p>
+            </article>
+
+            <article class="data-part flexible-stats" aria-labelledby="flexible-stats-title">
+                <div class="data-part__heading" data-data-reveal>
+                    <p class="part-number">02 / Designing flexible statistics</p>
+                    <h3 id="flexible-stats-title">The same data.<br>Different questions.</h3>
+                </div>
+
+                <div class="data-copy" data-data-reveal>
+                    <p>I didn't want the statistics screen to provide only one fixed overview.</p>
+                    <p>Different players might be interested in different aspects of their performance: their overall win rate, how they perform against a particular opponent, or whether their results differ between English and American pool.</p>
+                    <p>I designed a filtering system that allowed the same underlying statistics to be explored through different conditions.</p>
+                    <p>Players could refine the statistics by opponent, game type, discipline and result.</p>
+                    <p>Expandable and collapsible filter groups kept those more specific controls available without permanently cluttering the main statistics view.</p>
+                    <p>This made it possible to investigate different questions without requiring a separate screen for every comparison.</p>
+                </div>
+
+                <div class="statistics-composition" aria-label="Statistics overview and filtering interface">
+                    <figure class="statistics-screen statistics-screen--overview" data-data-screen>
+                        <div class="app-screen-frame">
+                            <img src="../../images/corner-pocket/cp-7.png" alt="Corner Pocket statistics overview showing game statistics, break statistics, ball breakdown and recent form" width="332" height="720">
+                        </div>
+                        <figcaption>
+                            <span>Statistics overview</span>
+                            <p>A broad view of performance built from accumulated match records.</p>
+                        </figcaption>
+                    </figure>
+
+                    <div class="statistics-questions" data-data-reveal>
+                        <p>Overall?</p>
+                        <p>Against whom?</p>
+                        <p>Which discipline?</p>
+                        <p>Win or loss?</p>
+                    </div>
+
+                    <figure class="statistics-screen statistics-screen--filters" data-data-screen>
+                        <div class="app-screen-frame app-screen-frame--filters">
+                            <img src="assets/statistics-filters.png" alt="Corner Pocket slide-out statistics filters showing expandable opponent, game type, discipline and results groups" width="945" height="2048">
+                        </div>
+                        <figcaption>
+                            <span>Statistics filters</span>
+                            <p>Expandable groups expose specific controls only when they are needed.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="data-part notes-part" aria-labelledby="notes-title">
+                <div class="data-part__heading" data-data-reveal>
+                    <p class="part-number">03 / Context beyond numbers</p>
+                    <h3 id="notes-title">A record can be more than a result.</h3>
+                </div>
+
+                <div class="data-copy" data-data-reveal>
+                    <p>Alongside the structured information used to calculate statistics, I introduced optional notes for individual games.</p>
+                    <p>I wanted players to have the freedom to record more personal details if they wished, whether that was something they noticed about their performance, an unusual moment during a match, or an observation they wanted to revisit later.</p>
+                    <p>This gave Corner Pocket the potential to function as a personal pool diary or progress log, without requiring everyone to use it that way.</p>
+                    <p>The distinction was intentional: structured inputs make the statistics possible, while optional notes allow players to add context that numbers alone cannot capture.</p>
+                    <p>Players who simply want to record a result can do so without writing anything extra.</p>
+                </div>
+
+                <div class="record-context" data-data-map>
+                    <div class="record-context__structured">
+                        <p>Structured data</p>
+                        <strong>Comparable.</strong>
+                        <span>Consistent information that enables statistics and comparisons.</span>
+                    </div>
+                    <div class="record-context__divider" aria-hidden="true"><span>+</span></div>
+                    <div class="record-context__optional">
+                        <p>Optional notes</p>
+                        <strong>Personal.</strong>
+                        <span>Flexible context, recorded in as much or as little detail as the player wants.</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="data-part history-part" aria-labelledby="history-title">
+                <div class="data-part__heading" data-data-reveal>
+                    <p class="part-number">04 / Revisiting individual games</p>
+                    <h3 id="history-title">Every game tells part of the story.</h3>
+                </div>
+
+                <div class="history-layout">
+                    <div class="data-copy" data-data-reveal>
+                        <p>Aggregate statistics provide a useful overview, but I also wanted players to be able to revisit the individual games behind those numbers.</p>
+                        <p>Corner Pocket keeps a history of recorded matches, allowing players to review previous results and inspect the details of a particular game.</p>
+                        <p>This also supports the social side of the application. Head-to-head records and recent results provide context for ongoing rivalries between friends.</p>
+                        <p>With optional notes, those records can also preserve details that would otherwise be lost in the statistics.</p>
+                        <p>The intention was to make individual game history useful in its own right, while allowing the overall statistics to become more meaningful as more games were recorded.</p>
+                    </div>
+
+                    <figure class="history-screen" data-data-screen>
+                        <div class="app-screen-frame">
+                            <img src="../../images/corner-pocket/cp-6.png" alt="Corner Pocket Game History list showing previous wins and losses with opponents and dates" width="332" height="720">
+                        </div>
+                        <figcaption>Individual results remain available behind the aggregate statistics.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <p class="data-closing-statement" data-data-reveal>
+                <span>The goal wasn't to collect the most data.</span>
+                <span>It was to make the data <em>worth collecting.</em></span>
+            </p>
+        </section>
+
+        <section class="identity-section" aria-labelledby="identity-title">
+            <div class="identity-heading" data-identity-reveal>
+                <p class="section-number">05 / Finding its identity</p>
+                <h2 id="identity-title">From Break Point<br><span>to Corner Pocket.</span></h2>
+            </div>
+
+            <div class="identity-introduction" data-identity-reveal>
+                <p>The application went through several design iterations, including a change of name.</p>
+                <div>
+                    <p>Originally called Break Point, I eventually decided that Corner Pocket was a better fit.</p>
+                    <p>It's a familiar expression in pool, particularly when calling a pocket for an important shot. It also felt appropriate for a mobile application, with the word “pocket” carrying a second meaning.</p>
+                    <p>The decision wasn't the result of formal naming research. It was a judgement about what felt more natural, memorable and appropriate for the product.</p>
+                </div>
+            </div>
+
+            <div class="name-transition" aria-label="Name changed from Break Point to Corner Pocket" data-identity-name>
+                <p>Break Point</p>
+                <span aria-hidden="true"></span>
+                <p>Corner Pocket</p>
+            </div>
+
+            <article class="identity-part logo-exploration" aria-labelledby="logo-exploration-title">
+                <div class="identity-part__heading" data-identity-reveal>
+                    <p class="part-number">Logo exploration</p>
+                    <h3 id="logo-exploration-title">Finding a visual language that felt like pool.</h3>
+                </div>
+
+                <div class="identity-copy" data-identity-reveal>
+                    <p>I explored several different logo treatments, from simpler geometric wordmarks to more expressive designs that incorporated elements of the game.</p>
+                    <p>Some directions used coloured lines and corner-like framing, while others experimented with replacing letters with pool-ball imagery.</p>
+                    <p>The brighter neon treatments felt more connected to the atmosphere I wanted for the application: something playful and recognisable, with a visual character closer to a game than a conventional productivity tool.</p>
+                </div>
+
+                <div class="logo-gallery" aria-label="Corner Pocket logo explorations">
+                    <figure class="logo-study logo-study--wordmark" data-identity-screen>
+                        <div class="logo-study__canvas">
+                            <img src="../../images/corner-pocket/CP%20-%20logo.svg" alt="Geometric Corner Pocket wordmark using corner-shaped turquoise framing" width="646" height="360">
+                        </div>
+                        <figcaption>Typography · corner framing</figcaption>
+                    </figure>
+
+                    <figure class="logo-study logo-study--neon" data-identity-screen>
+                        <div class="logo-study__crop">
+                            <img src="assets/home-original.png" alt="Expressive neon Corner Pocket logo using pool balls in place of letterforms" width="860" height="1864">
+                        </div>
+                        <figcaption>Pool-ball imagery · colour · glow</figcaption>
+                    </figure>
+
+                    <figure class="logo-study logo-study--restrained" data-identity-screen>
+                        <div class="logo-study__crop">
+                            <img src="assets/home-dashboard-exploration.png" alt="Restrained Corner Pocket wordmark framed by turquoise corner lines" width="860" height="1864">
+                        </div>
+                        <figcaption>Restrained contrast · geometric framing</figcaption>
+                    </figure>
+                </div>
+
+                <div class="early-language" data-identity-reveal>
+                    <p class="early-language__label">Early Break Point interface studies</p>
+                    <div class="early-language__screens">
+                        <figure data-identity-screen>
+                            <img src="assets/break-point-opponent.png" alt="Early Break Point opponent selection screen with a red-to-yellow neon treatment" width="860" height="1864">
+                        </figure>
+                        <figure data-identity-screen>
+                            <img src="assets/break-point-rack.png" alt="Early Break Point game-type selection screen with a pool-ball rack illustration" width="860" height="1864">
+                        </figure>
+                        <figure data-identity-screen>
+                            <img src="assets/break-point-game.png" alt="Early Break Point game screen with a large timer and green finish action" width="860" height="1864">
+                        </figure>
+                        <figure data-identity-screen>
+                            <img src="assets/break-point-review.png" alt="Early Break Point game review screen asking for the winner, method of victory and balls remaining" width="860" height="2360">
+                        </figure>
+                        <figure data-identity-screen>
+                            <img src="assets/break-point-details.png" alt="Early Break Point completed game details screen showing the result, duration, record and balls left" width="860" height="1864">
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="finished-language" data-identity-reveal>
+                    <div class="finished-language__introduction">
+                        <p class="early-language__label">Finished game design</p>
+                        <p>The finished direction retained the same essential journey while giving setup, review and saved results a more consistent visual system.</p>
+                    </div>
+                    <div class="finished-language__screens">
+                        <figure class="finished-study finished-study--opponent" data-identity-screen>
+                            <div class="app-screen-frame">
+                                <img src="assets/finished-opponent-selection.png" alt="Finished Corner Pocket opponent selection screen showing head-to-head form and saved opponents" width="1800" height="3900">
+                            </div>
+                            <figcaption><strong>01 / Opponent</strong><span>Choose from saved players or add someone new.</span></figcaption>
+                        </figure>
+                        <figure class="finished-study finished-study--type" data-identity-screen>
+                            <div class="app-screen-frame">
+                                <img src="assets/finished-game-type.png" alt="Finished Corner Pocket game type screen with English and American pool options and discipline selection" width="1800" height="3900">
+                            </div>
+                            <figcaption><strong>02 / Game type</strong><span>Capture the format before play begins.</span></figcaption>
+                        </figure>
+                        <figure class="finished-study finished-study--review" data-identity-screen>
+                            <div class="app-screen-frame">
+                                <img src="assets/finished-game-review.png" alt="Finished Corner Pocket post-game review screen for recording the winner, victory method and balls played" width="1800" height="3900">
+                            </div>
+                            <figcaption><strong>03 / Review</strong><span>Record the small set of details needed after play.</span></figcaption>
+                        </figure>
+                        <figure class="finished-study finished-study--details" data-identity-screen>
+                            <div class="app-screen-frame">
+                                <img src="assets/finished-game-details.png" alt="Finished Corner Pocket game details screen showing the saved result, record, break and balls played" width="1800" height="3900">
+                            </div>
+                            <figcaption><strong>04 / Saved game</strong><span>The completed match becomes part of game history.</span></figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </article>
+
+            <article class="identity-part navigation-exploration" aria-labelledby="navigation-exploration-title">
+                <div class="identity-part__heading" data-identity-reveal>
+                    <p class="part-number">Navigation exploration</p>
+                    <h3 id="navigation-exploration-title">Less like a utility.<br>More like a game.</h3>
+                </div>
+
+                <div class="identity-copy" data-identity-reveal>
+                    <p>The homepage also went through several iterations. Earlier explorations used more conventional navigation patterns, including a prominent dashboard and bottom navigation.</p>
+                    <p>I later explored a much simpler screen that placed almost all the emphasis on starting a game. Eventually, I moved towards a more traditional video-game-style menu, with large, immediately accessible actions.</p>
+                    <p>The intention was to make starting a game feel effortless while keeping statistics, history and other functionality easy to find. The application is designed around the physical game of pool, so I wanted the interface to support that experience rather than compete with it.</p>
+                </div>
+
+                <div class="home-explorations" aria-label="Corner Pocket homepage explorations">
+                    <figure class="home-study home-study--dashboard" data-identity-screen>
+                        <div class="app-screen-frame">
+                            <img src="assets/home-dashboard-exploration.png" alt="Corner Pocket grey-card dashboard with Play Game, history, opponents and statistics visible" width="860" height="1864">
+                        </div>
+                        <figcaption><strong>Dashboard exploration</strong><span>More functionality visible immediately.</span></figcaption>
+                    </figure>
+
+                    <figure class="home-study home-study--minimal" data-identity-screen>
+                        <div class="app-screen-frame">
+                            <img src="assets/home-minimal-exploration.png" alt="Minimal Corner Pocket home screen with a large logo and Start Game button" width="860" height="1864">
+                        </div>
+                        <figcaption><strong>Minimal exploration</strong><span>A single dominant action.</span></figcaption>
+                    </figure>
+
+                    <figure class="home-study home-study--game" data-identity-screen>
+                        <div class="app-screen-frame">
+                            <img src="../../images/corner-pocket/cp-1.png" alt="Developed neon Corner Pocket dashboard with a prominent Play Game action and supporting navigation" width="332" height="720">
+                        </div>
+                        <figcaption><strong>Game-inspired menu</strong><span>Quick access to gameplay and supporting features.</span></figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <div class="navigation-decision" data-identity-reveal>
+                <p>Start the game.<br><span>Everything else can wait.</span></p>
+                <div>
+                    <p>Corner Pocket's main purpose is to help players record their games and understand their performance. That meant starting a game needed to remain the clearest and most accessible action.</p>
+                    <p>I wanted the homepage to communicate that priority immediately, while allowing players to reach statistics, game history and opponent management without navigating through unnecessary screens.</p>
+                    <p>The final direction was influenced by traditional video-game menus: direct, visually expressive and built around a clear primary action.</p>
+                </div>
+            </div>
+
+            <div class="identity-reflection" data-identity-reveal>
+                <p class="part-number">Closing reflection</p>
+                <h3>A more distinctive identity.</h3>
+                <div>
+                    <p>The different explorations helped me develop a visual direction that felt more appropriate for the product I wanted to make.</p>
+                    <p>Corner Pocket became less like a conventional tracking utility and more like a companion to the game itself.</p>
+                    <p>The neon accents, pool-inspired graphics and prominent game actions were all part of creating an experience that felt recognisable and enjoyable to use.</p>
+                    <p>The challenge was to give the application personality without making the essential interactions harder to understand.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="build-section" aria-labelledby="build-title">
+            <div class="build-heading" data-identity-reveal>
+                <p class="section-number">06 / From concept to Google Play</p>
+                <h2 id="build-title"><span>Designed it.</span><span>Built it.</span><span>Shipped it.</span></h2>
+            </div>
+
+            <div class="build-introduction" data-identity-reveal>
+                <p>Corner Pocket began as a collection of ideas and interface designs in Figma. I wanted to take those designs further and turn them into something people could actually use.</p>
+                <div>
+                    <p>I developed the application for Android, translating the recording flow, statistics and game history into a functional product.</p>
+                    <p>Building the application gave me the opportunity to experience the entire process, from deciding how an interaction should work to implementing it and preparing the finished application for release.</p>
+                    <p>The result was a working Android application that I published on Google Play.</p>
+                </div>
+            </div>
+
+            <article class="build-part application-build" aria-labelledby="application-build-title">
+                <div class="build-part__heading" data-identity-reveal>
+                    <p class="part-number">Building the application</p>
+                    <h3 id="application-build-title">The design was only the beginning.</h3>
+                </div>
+
+                <div class="application-build__layout">
+                    <div class="build-copy" data-identity-reveal>
+                        <p>I built Corner Pocket as a native Android application using Kotlin and XML layouts.</p>
+                        <p>The challenge was translating the intended experience into working interactions, from selecting an opponent and starting a match to recording the result and viewing historical statistics.</p>
+                        <p>The application also needed to store completed games locally so that records could be revisited and used to calculate performance statistics.</p>
+                        <p>Working through the implementation made me more aware of the relationship between interface decisions and the technical work required to support them. A simple interaction on screen can involve considerably more work behind the scenes.</p>
+
+                        <ul class="build-technologies" aria-label="Application technologies">
+                            <li>Kotlin</li>
+                            <li>XML layouts</li>
+                            <li>Local data storage</li>
+                        </ul>
+                    </div>
+
+                    <figure class="implemented-screen" data-identity-screen>
+                        <div class="app-screen-frame">
+                            <img src="../../images/corner-pocket/cp-2.png" alt="Implemented Corner Pocket Android opponent selection screen showing saved opponents and recent head-to-head form" width="332" height="720">
+                        </div>
+                        <figcaption>A Figma interaction translated into the working Android application.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="build-part shipping-part" aria-labelledby="shipping-title">
+                <div class="build-part__heading" data-identity-reveal>
+                    <p class="part-number">Shipping the product</p>
+                    <h3 id="shipping-title">From a personal project to a published app.</h3>
+                </div>
+
+                <div class="shipping-layout">
+                    <div class="build-copy" data-identity-reveal>
+                        <p>After developing the Android application, I took Corner Pocket through the process of publishing it on Google Play.</p>
+                        <p>This included preparing the application for distribution, completing Google's required testing process and progressing through the release requirements.</p>
+                        <p>I recruited testers through Fiverr to help complete the testing stage before the application was approved for publication. This was a release requirement, rather than comprehensive usability research.</p>
+                        <p>Getting the application onto Google Play was an important milestone. It meant taking responsibility for more than the interface itself and following the project through to an actual release.</p>
+                        <p>However, publishing the application and establishing a user base were two different challenges. I didn't actively market Corner Pocket, and I haven't established meaningful download or engagement figures.</p>
+                        <p>The project also remained Android-only, something I would like to address when I revisit it.</p>
+                    </div>
+
+                    <div class="release-milestone" aria-label="Corner Pocket publication milestone" data-identity-reveal>
+                        <span>Figma</span>
+                        <i aria-hidden="true"></i>
+                        <span>Android</span>
+                        <i aria-hidden="true"></i>
+                        <strong>Published<br>on Google Play</strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="build-part product-values" aria-labelledby="product-values-title">
+                <div class="build-part__heading" data-identity-reveal>
+                    <p class="part-number">Product values</p>
+                    <h3 id="product-values-title">Free to play.<br>Free from friction.</h3>
+                </div>
+
+                <div class="product-values__layout">
+                    <div class="build-copy" data-identity-reveal>
+                        <p>I wanted Corner Pocket to be genuinely useful without asking anything unnecessary from the people using it.</p>
+                        <p>The application was free, with no advertising, subscriptions or mandatory account creation.</p>
+                        <p>Instead of putting functionality behind a paywall, I included an optional donation page where I explained the story behind the project and offered users the opportunity to support it through Buy Me a Coffee.</p>
+                        <p>I preferred the idea of people choosing to support something they found valuable rather than being required to pay before experiencing it.</p>
+                        <p>I also included smaller features intended to make the application useful during real games, including visual guides for arranging pool balls and access to a PDF reference for pool rules.</p>
+                        <p>These weren't the main purpose of Corner Pocket, but they reflected the same philosophy: make the experience more useful without making it more demanding.</p>
+                    </div>
+
+                    <figure class="donations-screen" data-identity-screen>
+                        <div class="app-screen-frame">
+                            <img src="assets/donations-page.png" alt="Corner Pocket Donations page with the developer's introduction and optional Review and Donate actions" width="2160" height="4800">
+                        </div>
+                        <figcaption>Support remained optional, after the full experience was available.</figcaption>
+                    </figure>
+                </div>
+
+                <p class="product-values__statement" data-identity-reveal>
+                    <span>Useful by default.</span>
+                    <span>Supported by choice.</span>
+                </p>
+            </article>
+
+            <article class="build-part build-reflection" aria-labelledby="build-reflection-title">
+                <div class="build-part__heading" data-identity-reveal>
+                    <p class="part-number">Reflection</p>
+                    <h3 id="build-reflection-title">A working product is different from a finished design.</h3>
+                </div>
+
+                <div class="build-reflection__copy build-copy" data-identity-reveal>
+                    <p>Corner Pocket taught me that creating a convincing interface and developing a dependable application are two different challenges.</p>
+                    <p>Although I was able to build and publish the Android version, I could also recognise limitations in my technical approach and areas that would benefit from a more considered implementation.</p>
+                    <p>What I found most engaging throughout the project was the product-design process: deciding which information was worth collecting, reducing unnecessary interactions and finding ways to make complicated statistics accessible.</p>
+                    <p>Building the application helped me understand the practical consequences of those decisions.</p>
+                    <p>It also contributed to my growing interest in pursuing product design, where I could combine my technical understanding with the parts of product development I enjoyed most.</p>
+                </div>
+            </article>
+
+            <blockquote class="build-closing-statement" data-identity-reveal>
+                <p>Shipping it was a milestone.</p>
+                <p>Understanding what to improve was the lesson.</p>
+            </blockquote>
+        </section>
+
+        <section class="reflection-section" aria-labelledby="reflection-title">
+            <div class="reflection-heading" data-identity-reveal>
+                <p class="section-number">07 / Reflection &amp; what's next</p>
+                <h2 id="reflection-title">Shipping was only<br><span>the beginning.</span></h2>
+            </div>
+
+            <div class="reflection-introduction" data-identity-reveal>
+                <p>Corner Pocket gave me something I hadn't experienced to the same extent in my professional work: ownership of a product from its earliest concept through to a public release.</p>
+                <div>
+                    <p>I was responsible for shaping the idea, organising its features, designing the interfaces, developing the Android application and navigating the process of publishing it on Google Play.</p>
+                    <p>It taught me how much work exists between having an idea and delivering a functioning product.</p>
+                    <p>I also learned how important it is to organise information and features into a coherent experience. A product needs more than a collection of individually useful screens; those screens need to work together around a clear purpose.</p>
+                    <p>Although I can recognise limitations in the implementation and some of my earlier design decisions, completing the project gave me a much better understanding of the full product-development process.</p>
+                </div>
+            </div>
+
+            <article class="reflection-part distribution-lesson" aria-labelledby="distribution-title">
+                <div class="reflection-part__heading" data-identity-reveal>
+                    <p class="part-number">A lesson in distribution</p>
+                    <h3 id="distribution-title">Publishing doesn't mean people will find it.</h3>
+                </div>
+
+                <div class="reflection-copy" data-identity-reveal>
+                    <p>Getting Corner Pocket onto Google Play felt like a significant milestone. However, I also learned that releasing an application is only one part of making it successful.</p>
+                    <p>I hadn't developed a meaningful marketing or distribution strategy, and I didn't actively promote the application after its release. As a result, I never established a substantial audience or meaningful adoption data.</p>
+                    <p>The experience changed how I think about launching products. Building something useful matters, but so does understanding how potential users will discover it.</p>
+                    <p>If I were approaching the release again, I would consider distribution and community engagement much earlier in the process.</p>
+                </div>
+
+                <p class="distribution-statement" data-identity-reveal>
+                    <span>Built &amp; published.</span>
+                    <span>Not yet discovered.</span>
+                </p>
+            </article>
+
+            <article class="reflection-part community-feedback" aria-labelledby="community-feedback-title">
+                <div class="reflection-part__heading" data-identity-reveal>
+                    <p class="part-number">Community feedback</p>
+                    <h3 id="community-feedback-title">More data. More possibilities. More friction?</h3>
+                </div>
+
+                <div class="feedback-layout">
+                    <div class="reflection-copy" data-identity-reveal>
+                        <p>Although Corner Pocket wasn't actively marketed, I did share the project with other people and received feedback from members of the billiards community.</p>
+                        <p>One commenter suggested that tracking balls potted would provide a more meaningful indication of performance than wins and losses alone. They also raised the possibility of recording fouls, tracking opponent skill levels and making opponent management more suitable for casual or league play.</p>
+                        <p>Another commenter suggested adding solo-practice tracking.</p>
+                        <p>These were useful perspectives because they highlighted situations and needs that my original design didn't fully accommodate. They were individual community comments, rather than formal usability research or representative evidence of wider demand.</p>
+                        <p>However, they also introduced a familiar design challenge. Every additional statistic requires information to be collected, and that can make the recording process more demanding.</p>
+                        <p>Corner Pocket was deliberately designed to avoid interrupting the physical game. I wouldn't want to lose that principle simply to support more detailed statistics.</p>
+                    </div>
+
+                    <aside class="feedback-themes" aria-label="Themes raised in community feedback" data-identity-reveal>
+                        <p>Ideas raised</p>
+                        <ul>
+                            <li>Balls potted</li>
+                            <li>Fouls and foul types</li>
+                            <li>Opponent skill levels</li>
+                            <li>Casual and league play</li>
+                            <li>Solo practice</li>
+                        </ul>
+                        <span>Possible directions, not implemented features.</span>
+                    </aside>
+                </div>
+
+                <blockquote class="feedback-insight" data-identity-reveal>
+                    <p>More information isn't always a better experience.</p>
+                    <p>The value has to justify the effort.</p>
+                </blockquote>
+            </article>
+
+            <article class="reflection-part tracking-future" aria-labelledby="tracking-future-title">
+                <div class="reflection-part__heading" data-identity-reveal>
+                    <p class="part-number">Evolving the product</p>
+                    <h3 id="tracking-future-title">Minimum input.<br>On your terms.</h3>
+                </div>
+
+                <div class="reflection-copy" data-identity-reveal>
+                    <p>The original Corner Pocket philosophy was maximum insight with minimum input. I still believe in that principle, but I now see an opportunity to make it more flexible.</p>
+                    <p>Rather than deciding that every user should record exactly the same information, a future version could allow players to choose how much detail they want to capture.</p>
+                    <p>Someone playing casually might only want to record the opponent, winner and a few basic details. A more serious player might choose to record additional information, such as fouls, foul types, opponent ratings or other performance indicators.</p>
+                    <p>I would still avoid requiring shot-by-shot tracking. The intention would be to keep the phone out of the way during a game and allow additional information to be recorded afterwards.</p>
+                    <p>The challenge would be introducing greater depth without making the default experience more complicated.</p>
+                </div>
+
+                <div class="tracking-comparison" aria-label="Conceptual future tracking approaches" data-identity-reveal>
+                    <div>
+                        <p>Essential tracking</p>
+                        <strong>Quick by default.</strong>
+                        <span>For players who want a quick record of their games.</span>
+                    </div>
+                    <i aria-hidden="true"><span>Future direction</span></i>
+                    <div>
+                        <p>Optional detail</p>
+                        <strong>Depth by choice.</strong>
+                        <span>For players who want to capture more performance information.</span>
+                    </div>
+                </div>
+
+                <p class="tracking-statement" data-identity-reveal>
+                    <span>The goal isn't to track everything.</span>
+                    <span>It's to track what matters to you.</span>
+                </p>
+            </article>
+
+            <article class="reflection-part next-iteration" aria-labelledby="next-iteration-title">
+                <div class="reflection-part__heading" data-identity-reveal>
+                    <p class="part-number">The next iteration</p>
+                    <h3 id="next-iteration-title">Same DNA. A more considered product.</h3>
+                </div>
+
+                <div class="next-iteration__layout">
+                    <div class="reflection-copy" data-identity-reveal>
+                        <p>I intend to revisit Corner Pocket and rebuild the application using Flutter, allowing me to develop for both Android and iOS from a shared codebase.</p>
+                        <p>The next version would retain the original product philosophy, but I would approach its design and implementation with the experience I've gained since building the first application.</p>
+                        <p>Looking back, some parts of Corner Pocket feel less cohesive than others. The application went through two significant visual design phases, and certain interactions and interface elements still sit somewhere between those approaches.</p>
+                        <p>Rather than simply recreating the existing screens, I would use the rebuild as an opportunity to refine the navigation, improve consistency and create a more unified experience.</p>
+                        <p>I would also explore more flexible tracking preferences, consider the community feedback I've received and think more deliberately about how to introduce the product to potential users.</p>
+                        <p>The intention wouldn't be to make Corner Pocket more complicated. It would be to make it more adaptable, more polished and more useful.</p>
+                    </div>
+
+                    <aside class="rebuild-direction" aria-label="Planned Corner Pocket rebuild" data-identity-reveal>
+                        <p>Planned rebuild</p>
+                        <strong>Flutter</strong>
+                        <span>Android + iOS</span>
+                        <small>Future direction—not a completed or validated version.</small>
+                    </aside>
+                </div>
+            </article>
+
+            <article class="reflection-part final-takeaway" aria-labelledby="takeaway-title">
+                <div class="reflection-part__heading" data-identity-reveal>
+                    <p class="part-number">The takeaway</p>
+                    <h3 id="takeaway-title">A better question leads to a better product.</h3>
+                </div>
+
+                <div class="reflection-copy" data-identity-reveal>
+                    <p>Corner Pocket started with a question about pool statistics.</p>
+                    <p>What could I learn about my performance without constantly interacting with my phone?</p>
+                    <p>That question shaped the interface, the recording process and the information the application collected.</p>
+                    <p>Building and publishing the application taught me about the practical realities of turning an idea into a working product. Feedback from other players showed me that there were perspectives I hadn't fully considered. And looking back at my earlier decisions has helped me recognise where I would make different choices today.</p>
+                    <p>I still believe in the original idea. I just think I can execute it better now.</p>
+                </div>
+
+                <div class="case-study-finale" data-identity-reveal>
+                    <p><span>Maximum insight.</span><span>Minimum input.</span></p>
+                    <p>The principle remains. The possibilities have grown.</p>
+                </div>
+            </article>
+
+            <nav class="case-study-navigation" aria-label="Case study navigation" data-identity-reveal>
+                <a href="../../#PROJECTS">
+                    <span>Back to</span>
+                    <strong>Selected work</strong>
+                </a>
+                <a href="../diurnus/">
+                    <span>Explore next</span>
+                    <strong>Diurnus case study</strong>
+                </a>
+            </nav>
+        </section>
+    </main>
+</body>
+
+</html>
