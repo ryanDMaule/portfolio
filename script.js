@@ -38,7 +38,7 @@ const projectConfigurations = Object.freeze({
             { src: 'images/corner-pocket/cp-7.png', caption: 'Corner Pocket match history screen' },
         ]),
         technologies: Object.freeze(['ANDROID APP', 'KOTLIN', 'REALM DATABASE']),
-        caseStudyUrl: 'CP-CS.pdf',
+        caseStudyUrl: 'projects/corner-pocket/',
         globeGradient: Object.freeze({ start: '#28E8C5', end: '#C24AC9' }),
         accentColor: '#28E8C5',
     }),
@@ -80,6 +80,7 @@ const projectCardConfigurations = Object.freeze([
         description: 'A word-of-the-day app designed to make discovering remarkable language a daily ritual.',
         technologies: Object.freeze(['Flutter', 'Dart', 'UX Design']),
         accentColor: '#A56BE8',
+        caseStudyUrl: 'projects/diurnus/',
         selected: false,
     }),
     Object.freeze({
@@ -158,6 +159,12 @@ function createProjectSelectionCard(project, instance) {
         action.setAttribute('aria-labelledby', headingId);
         action.setAttribute('aria-pressed', String(project.selected));
         action.dataset.projectSelection = project.id;
+        card.appendChild(action);
+    } else if (project.caseStudyUrl) {
+        const action = document.createElement('a');
+        action.className = 'project-selection-card__action';
+        action.href = project.caseStudyUrl;
+        action.setAttribute('aria-label', `View the ${project.name} case study`);
         card.appendChild(action);
     }
 
