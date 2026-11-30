@@ -38,7 +38,7 @@ const projectConfigurations = Object.freeze({
             { src: 'images/corner-pocket/cp-7.png', caption: 'Corner Pocket match history screen' },
         ]),
         technologies: Object.freeze(['ANDROID APP', 'KOTLIN', 'REALM DATABASE']),
-        caseStudyUrl: 'projects/corner-pocket/',
+        caseStudyUrl: 'projects/corner-pocket/index.html',
         globeGradient: Object.freeze({ start: '#28E8C5', end: '#C24AC9' }),
         accentColor: '#28E8C5',
     }),
@@ -80,7 +80,7 @@ const projectCardConfigurations = Object.freeze([
         description: 'A word-of-the-day app designed to make discovering remarkable language a daily ritual.',
         technologies: Object.freeze(['Flutter', 'Dart', 'UX Design']),
         accentColor: '#A56BE8',
-        caseStudyUrl: 'projects/diurnus/',
+        caseStudyUrl: 'projects/diurnus/index.html',
         selected: false,
     }),
     Object.freeze({
