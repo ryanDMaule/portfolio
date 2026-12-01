@@ -57,7 +57,7 @@ const projectConfigurations = Object.freeze({
             { src: 'images/ETDC/ETDC-7.png', caption: 'Escape the Dark Castle screenshot 7' },
         ]),
         technologies: Object.freeze(['MOBILE GAME', 'UNITY', 'C#']),
-        caseStudyUrl: 'ETDC-CS.pdf',
+        caseStudyUrl: 'projects/escape-dark-castle/index.html',
         globeGradient: Object.freeze({ start: '#FFFFFF', end: '#AEB6C2' }),
         accentColor: '#D8DDE3',
     }),

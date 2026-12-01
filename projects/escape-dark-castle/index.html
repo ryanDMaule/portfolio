@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A product design case study exploring an independent digital adaptation of Escape the Dark Castle.">
+    <title>Escape the Dark Castle Case Study — Ryan Maule</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="escape-dark-castle.css">
+    <script defer src="escape-dark-castle.js"></script>
+</head>
+
+<body class="dark-castle-page">
+    <header class="site-header">
+        <a href="../../index.html" class="logo" aria-label="Return to the portfolio homepage">
+            <img src="../../images/rm-logo.svg" alt="" width="163" height="200">
+        </a>
+
+        <nav class="primary-navigation" aria-label="Primary navigation">
+            <a href="../../index.html#ABOUT"><span class="nav-number">01 /</span><span class="nav-label">ABOUT</span></a>
+            <a href="../../index.html#PROJECTS"><span class="nav-number">02 /</span><span class="nav-label">PROJECTS</span></a>
+            <a href="../../index.html#CONTACT"><span class="nav-number">03 /</span><span class="nav-label">CONTACT</span></a>
+            <a href="../../CV.pdf" target="_blank" rel="noopener noreferrer" id="CV"><span>CV</span><span class="cv-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="castle-hero" aria-labelledby="castle-title">
+            <div class="castle-hero__copy" data-reveal>
+                <p class="eyebrow">Independent proof of concept / Product design</p>
+                <h1 id="castle-title"><span class="title-solid">Escape the</span><br><span class="title-outline">Dark Castle</span></h1>
+                <p class="castle-hero__subtitle">From tabletop to touchscreen.</p>
+                <p class="castle-hero__summary">An exploration of how a cooperative tabletop adventure could retain its atmosphere, decisions and distinctive artwork in a functional digital adaptation.</p>
+
+                <dl class="project-facts" aria-label="Project details">
+                    <div><dt>Disciplines</dt><dd>Product Design, Interaction Design, Game Development</dd></div>
+                    <div><dt>Tools</dt><dd>Figma, Unity, C#</dd></div>
+                    <div><dt>Outcome</dt><dd>Functional proof of concept</dd></div>
+                </dl>
+            </div>
+
+            <figure class="castle-hero__visual" data-reveal>
+                <div class="image-frame image-frame--hero">
+                    <img src="assets/in%20app%20-%20enemy.png" alt="Playable prototype showing the party confronting an illustrated final-chapter enemy with dice and combat controls" width="569" height="976" fetchpriority="high">
+                </div>
+                <figcaption>Playable Unity prototype — final chapter encounter</figcaption>
+            </figure>
+
+            <p class="castle-hero__mark" aria-hidden="true">POC</p>
+        </section>
+
+        <aside class="project-disclaimer" aria-label="Project status">
+            <p><strong>Independent and unofficial.</strong> This was a personal proof of concept, not a commissioned or commercially released adaptation.</p>
+        </aside>
+
+        <section class="story-section origins" aria-labelledby="origins-title">
+            <div class="section-heading" data-reveal>
+                <p class="section-number">01</p>
+                <p class="eyebrow">Origins</p>
+                <h2 id="origins-title">A favourite game became a creative challenge.</h2>
+            </div>
+
+            <div class="origins-grid">
+                <div class="editorial-copy" data-reveal>
+                    <p>Escape the Dark Castle was my favourite tabletop game, and I knew some of the people involved in its creation. I wanted to challenge myself creatively and technically by asking what a credible digital version might feel like.</p>
+                    <p>I began in Figma, developing mid-fidelity interface designs before moving into Unity and C#—both new tools for me at the time. The aim was not to replace the tabletop game, but to demonstrate the potential of a digital adaptation.</p>
+                </div>
+                <figure class="origins-visual" data-reveal>
+                    <img src="assets/in%20app%20-%20menu.png" alt="Prototype title screen featuring the illustrated castle and a Play Game action" width="561" height="998" loading="lazy">
+                    <img src="assets/in%20app%20-%20character%20select.png" alt="Prototype character selection screen showing six illustrated character cards" width="561" height="998" loading="lazy">
+                    <figcaption>From arrival to party selection: establishing the world before play begins.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="story-section translation" aria-labelledby="translation-title">
+            <div class="section-heading" data-reveal>
+                <p class="section-number">02</p>
+                <p class="eyebrow">From physical to digital</p>
+                <h2 id="translation-title">The screen had to administer the game without playing it for you.</h2>
+            </div>
+
+            <div class="translation-layout">
+                <div class="translation-statement" data-reveal>
+                    <p>A tabletop game distributes information across cards, dice, character sheets and the players themselves. A digital version has to gather that information into one interface without flattening the decisions that make the game engaging.</p>
+                </div>
+                <div class="translation-points" data-reveal>
+                    <article><h3>Party state</h3><p>Health, equipment and character roles needed to remain visible as the party progressed.</p></article>
+                    <article><h3>Combat</h3><p>The system could manage turns and outcomes while leaving meaningful choices with the players.</p></article>
+                    <article><h3>Progression</h3><p>Chapters and events needed to flow coherently without losing the reveal-driven rhythm of the physical game.</p></article>
+                </div>
+                <figure class="translation-screen" data-reveal>
+                    <img src="assets/in%20app%20-%20enemy%20description.png" alt="Prototype chapter event presenting combat instructions and required dice symbols over the enemy illustration" width="561" height="998" loading="lazy">
+                    <figcaption>Chapter rules become a focused decision layer, not a separate manual.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="story-section principles" aria-labelledby="principles-title">
+            <div class="section-heading" data-reveal>
+                <p class="section-number">03</p>
+                <p class="eyebrow">Design philosophy</p>
+                <h2 id="principles-title">Three principles, seen in retrospect.</h2>
+            </div>
+
+            <ol class="principle-list">
+                <li data-reveal><span>01</span><h3>Preserve the identity.</h3><p>Let the monochrome illustration, direct language and oppressive atmosphere remain central to the experience.</p></li>
+                <li data-reveal><span>02</span><h3>Simplify administration, not gameplay.</h3><p>Use the interface to manage state and sequence while protecting player choice and cooperation.</p></li>
+                <li data-reveal><span>03</span><h3>Design for evolution.</h3><p>Structure the prototype with future chapters, expansions and multiplayer possibilities in mind.</p></li>
+            </ol>
+        </section>
+
+        <section class="story-section combat" aria-labelledby="combat-title">
+            <div class="section-heading" data-reveal>
+                <p class="section-number">04</p>
+                <p class="eyebrow">Exploring combat preparation</p>
+                <h2 id="combat-title">Four ways to prepare the party.</h2>
+                <p>Before each combat round, players need to assess the enemy, review party health and decide who will fight or rest. The concepts explored how that decision could remain legible across different party sizes.</p>
+            </div>
+
+            <div class="combat-comparison">
+                <article class="concept-card" data-reveal>
+                    <div class="concept-card__image">
+                        <a href="assets/design%201.png" target="_blank" rel="noopener noreferrer" aria-label="Open the original Iteration 1 design at full size">
+                            <img src="assets/design%201.png" alt="Portrait-led combat preparation concept with two large character portraits and separate Rest player and Use item actions" width="430" height="932" loading="lazy">
+                        </a>
+                    </div>
+                    <div class="concept-card__copy"><p>Iteration 01</p><h3>Character-led interactions</h3><p>Character identity led the decision, with actions organised around individual portraits.</p></div>
+                </article>
+
+                <article class="concept-card concept-card--offset" data-reveal>
+                    <div class="concept-card__image">
+                        <a href="assets/design%202.png" target="_blank" rel="noopener noreferrer" aria-label="Open the original Iteration 2 design at full size">
+                            <img src="assets/design%202.png" alt="Asymmetrical combat preparation concept with alternating left and right character action bars" width="430" height="932" loading="lazy">
+                        </a>
+                    </div>
+                    <div class="concept-card__copy"><p>Iteration 02</p><h3>Expressive asymmetrical layout</h3><p>An expressive composition, but one that risked making action placement less predictable.</p></div>
+                </article>
+
+                <article class="concept-card concept-card--implemented" data-reveal>
+                    <div class="concept-card__image">
+                        <a href="assets/design%203.png" target="_blank" rel="noopener noreferrer" aria-label="Open the original implemented Iteration 3 design at full size">
+                            <img src="assets/design%203.png" alt="Individual character card concept with four two-column selection controls beneath the enemy artwork" width="560" height="998" loading="lazy">
+                        </a>
+                        <span>Implemented</span>
+                    </div>
+                    <div class="concept-card__copy"><p>Iteration 03 · Implemented</p><h3>Individual character cards</h3><p>Clear player-level choices and a strong separation between the enemy state and party actions.</p></div>
+                </article>
+
+                <article class="concept-card concept-card--future concept-card--offset" data-reveal>
+                    <div class="concept-card__image">
+                        <a href="assets/design%204.png" target="_blank" rel="noopener noreferrer" aria-label="Open the original preferred future Iteration 4 design at full size">
+                            <img src="assets/design%204.png" alt="Vertically stacked combat preparation concept with consistent Rest and Fight actions for four characters" width="430" height="932" loading="lazy">
+                        </a>
+                        <span>Preferred direction</span>
+                    </div>
+                    <div class="concept-card__copy"><p>Iteration 04 · Preferred future direction</p><h3>Consistent stacked layout</h3><p>The direction I would develop further: flexible across party sizes, with predictable actions in a repeatable stack.</p></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="identity-section" aria-labelledby="identity-title">
+            <div class="identity-copy" data-reveal>
+                <p class="section-number">05</p>
+                <p class="eyebrow">Preserving the visual identity</p>
+                <h2 id="identity-title">The artwork was the experience—not decoration.</h2>
+                <p>The original illustrations are one of the game's most distinctive qualities, so I designed the interface around them rather than reducing them to background texture.</p>
+                <p>In the prototype, parts of characters were separated from their original image boundaries so they could extend into the surrounding interface. It was a practical way to create depth within the constraints of independent development.</p>
+                <p>A future version could go further by animating the illustrations and integrating them more deeply into play.</p>
+            </div>
+            <div class="identity-visual" data-reveal>
+                <figure>
+                    <img src="assets/in%20app%20-%20enemy%20description.png" alt="Ogre encounter artwork contained within the chapter event screen behind a combat instruction panel" width="561" height="998" loading="lazy">
+                    <figcaption><strong>Contained.</strong> The illustration establishes the encounter within the event screen.</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/in%20app%20-%20enemy%20combat.png" alt="The same ogre illustration integrated into the combat interface behind party health and action controls" width="561" height="998" loading="lazy">
+                    <figcaption><strong>Integrated.</strong> In combat, the same artwork continues behind interface elements to feel part of the playable space.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="story-section build" aria-labelledby="build-title">
+            <div class="section-heading" data-reveal>
+                <p class="section-number">06</p>
+                <p class="eyebrow">Building the experience</p>
+                <h2 id="build-title">The designs became a playable system.</h2>
+                <p>Moving from Figma into Unity meant translating interface intentions into rules, state and progression. The prototype implemented the core mechanics of the base game while keeping the architecture open to later content.</p>
+            </div>
+
+            <ul class="build-capabilities" aria-label="Implemented prototype systems" data-reveal>
+                <li>Character and inventory systems</li>
+                <li>Turn-based combat</li>
+                <li>Chapter and event management</li>
+                <li>Gameplay progression</li>
+                <li>Core base-game mechanics</li>
+            </ul>
+
+            <div class="build-gallery" data-reveal>
+                <h3 class="build-gallery__title">Implemented gameplay sequence</h3>
+                <figure><img src="assets/in%20app%20-%20item%20screen.png" alt="Inventory assignment interface displaying a Rotten Shield item and party member choices" width="561" height="998" loading="lazy"><figcaption>Inventory decisions</figcaption></figure>
+                <figure><img src="assets/in%20app%20-%20player%20inventory.png" alt="Player inventory overlay showing an equipped shield and character dice" width="561" height="998" loading="lazy"><figcaption>Player state</figcaption></figure>
+                <figure><img src="assets/in%20app%20-%20start%20screen.png" alt="Opening chapter screen combining party health, chapter artwork and narrative text" width="561" height="998" loading="lazy"><figcaption>Chapter progression</figcaption></figure>
+            </div>
+
+            <aside class="future-note" data-reveal><p><strong>Designed to extend.</strong> Future expansions, additional content and online multiplayer were considered as directions beyond the proof of concept; they were not implemented in this prototype.</p></aside>
+        </section>
+
+        <section class="outcome-section" aria-labelledby="outcome-title">
+            <div class="outcome-intro" data-reveal>
+                <p class="section-number">07</p>
+                <p class="eyebrow">Outcome and reflection</p>
+                <h2 id="outcome-title">The prototype proved the idea.</h2>
+                <p>I demonstrated the working adaptation to people involved with the original game and received positive feedback. It did not lead to a commercial opportunity, but the prototype had achieved its intended purpose: showing that the tabletop experience could translate into a coherent digital product.</p>
+                <p>Further development would have required a more formal commitment, so I concluded the project at the proof-of-concept stage.</p>
+            </div>
+
+            <div class="outcome-grid">
+                <blockquote data-reveal><p>Complete enough to demonstrate the potential.<br>Focused enough to stop at the right moment.</p></blockquote>
+                <div class="next-directions" data-reveal>
+                    <h3>If I returned to it</h3>
+                    <ul>
+                        <li>Develop a more flexible stacked character layout.</li>
+                        <li>Explore restrained animation for the original artwork.</li>
+                        <li>Study interaction patterns from established digital card games, including Slay the Spire.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <aside class="attribution">
+            <p>Escape the Dark Castle is designed and published by <a href="https://themeborne.com/" target="_blank" rel="noopener noreferrer">Themeborne</a>. Original game artwork and associated intellectual property remain the property of their respective rights holders. This page documents an unofficial independent prototype.</p>
+        </aside>
+
+        <nav class="next-project" aria-label="Next case study">
+            <a href="../corner-pocket/index.html"><span>Next case study</span><strong>Corner Pocket</strong></a>
+        </nav>
+    </main>
+
+    <footer><p>© <span data-year>2026</span> Ryan Maule</p></footer>
+</body>
+</html>
