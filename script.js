@@ -101,6 +101,16 @@ const projectCardConfigurations = Object.freeze([
         accentColor: '#D8DDE3',
         selected: false,
     }),
+    Object.freeze({
+        id: 'anti-ux',
+        number: '05',
+        name: 'Anti-UX',
+        description: 'A personal Android task manager shaped by Teletext, interaction sound and an audience of one.',
+        technologies: Object.freeze(['Jetpack Compose', 'Kotlin', 'Interaction Design']),
+        accentColor: '#FFE600',
+        caseStudyUrl: 'projects/anti-ux/index.html',
+        selected: false,
+    }),
 ]);
 
 const selectableProjectIds = new Set(['corner-pocket', 'escape-the-dark-castle']);

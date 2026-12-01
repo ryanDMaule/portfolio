@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anti-UX: a playful product design case study about building a personal Android task manager with Jetpack Compose, Teletext-inspired visuals and interaction sound.">
+    <title>Anti-UX Case Study — Ryan Maule</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="anti-ux.css">
+    <script defer src="anti-ux.js"></script>
+</head>
+<body class="anti-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <a href="../../index.html" class="logo" aria-label="Return to the portfolio homepage">
+            <img src="../../images/rm-logo.svg" alt="" width="163" height="200">
+        </a>
+        <nav class="primary-navigation" aria-label="Primary navigation">
+            <a href="../../index.html#ABOUT"><span class="nav-number">01 /</span><span class="nav-label">ABOUT</span></a>
+            <a href="../../index.html#PROJECTS"><span class="nav-number">02 /</span><span class="nav-label">PROJECTS</span></a>
+            <a href="../../index.html#CONTACT"><span class="nav-number">03 /</span><span class="nav-label">CONTACT</span></a>
+            <a href="../../CV.pdf" target="_blank" rel="noopener noreferrer" id="CV"><span>CV</span><span class="cv-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="anti-hero" aria-labelledby="anti-title">
+            <div class="page-bar" aria-hidden="true"><span>P100</span><span>ANTI-UX</span><span data-clock>00:00</span></div>
+            <div class="hero-grid">
+                <div class="hero-left">
+                  <div class="hero-copy">
+                    <p class="kicker">Independent Android experiment</p>
+                    <h1 id="anti-title">ANTI<span>-UX</span></h1>
+                    <p class="hero-subtitle">Designing for an audience of one.</p>
+                    <p class="hero-summary">A personal task manager that began as a Jetpack Compose exercise and became a chance to make everyday interactions sound, look and feel satisfying to me.</p>
+                  </div>
+                  <dl class="project-facts" aria-label="Project details">
+                    <div><dt>Role</dt><dd>Design and development</dd></div>
+                    <div><dt>Platform</dt><dd>Android</dd></div>
+                    <div><dt>Tools</dt><dd>Figma, Jetpack Compose</dd></div>
+                    <div><dt>Focus</dt><dd>Interaction, sound, personalisation</dd></div>
+                  </dl>
+                </div>
+                <figure class="hero-media">
+                    <div class="hero-media__screen">
+                        <span class="media-channel">P105 / PRODUCT VIEW</span>
+                        <img src="assets/menu.png" alt="Final Anti-UX Android interface showing four numbered tasks, colour-coded statuses, a clear-all action and an add-task button" width="441" height="957" fetchpriority="high">
+                    </div>
+                    <figcaption>Final Jetpack Compose application — tasks use coloured identifiers to communicate their current state.</figcaption>
+                </figure>
+            </div>
+            <div class="signal-strip" aria-label="Creative progression">
+                <span>Interaction sounds</span><b aria-hidden="true">→</b><span>Emotional direction</span><b aria-hidden="true">→</b><span>Visual identity</span><b aria-hidden="true">→</b><span>Working product</span>
+            </div>
+        </section>
+
+        <nav class="page-index" aria-label="Case study contents">
+            <a href="#experiment"><span>101</span>The experiment</a>
+            <a href="#sound"><span>102</span>Sound before sight</a>
+            <a href="#convention"><span>103</span>Rejecting convention</a>
+            <a href="#exploration"><span>104</span>Design exploration</a>
+            <a href="#product"><span>105</span>The working product</a>
+            <a href="#reflection"><span>106</span>Reflection</a>
+        </nav>
+
+        <section id="experiment" class="case-section experiment" aria-labelledby="experiment-title">
+            <div class="section-heading"><p class="page-number">P101</p><h2 id="experiment-title">The experiment</h2></div>
+            <div class="two-column">
+                <p class="lead">A to-do app was a manageable way to learn Jetpack Compose. Making another conventional productivity product was less interesting.</p>
+                <div class="body-copy"><p>I decided to make the application entirely for myself. With no requirement to appeal to a broad market, personal preference, enjoyment and creative expression could lead.</p><p>This was not an argument against usability. It was a contained opportunity to question established conventions when the intended audience was one person—and I already knew that person unusually well.</p></div>
+            </div>
+            <blockquote><p>What changes when broad commercial appeal is no longer the goal?</p></blockquote>
+        </section>
+
+        <section id="sound" class="case-section sound-section" aria-labelledby="sound-title">
+            <div class="section-heading"><p class="page-number">P102</p><p class="section-label">Central idea</p><h2 id="sound-title">Sound before sight</h2></div>
+            <div class="sound-layout">
+                <div class="sound-copy"><p class="lead">The creative direction started with how the interface should feel in the ear—not how it should look on screen.</p><p>I wanted the small act of updating an everyday task to feel satisfying. The nostalgic menu feedback of <em>Gran Turismo 3: A-Spec</em> became a reference point, and I incorporated roughly five distinct button and interaction sounds. These were short interface cues, never background music.</p><p>Only then did I look for a visual language with the same direct, idiosyncratic energy. Teletext and Ceefax supplied the answer: functional information made memorable through rigid grids, bitmap type and unapologetic colour.</p></div>
+                <div class="sound-panel" aria-label="Sound-led design sequence">
+                    <ol>
+                        <li><span>01</span><strong>Hear</strong><small>Short interaction cues</small></li>
+                        <li><span>02</span><strong>Feel</strong><small>Satisfying, nostalgic feedback</small></li>
+                        <li><span>03</span><strong>See</strong><small>Teletext visual language</small></li>
+                        <li><span>04</span><strong>Build</strong><small>A working Compose app</small></li>
+                    </ol>
+                </div>
+            </div>
+            <div class="reference-gallery" aria-label="Teletext and Ceefax visual references">
+                <figure class="reference-gallery__wide"><img src="assets/inspo%201%20(1).png" alt="Teletext farewell screen using blue, yellow, cyan, red and white bitmap graphics" width="1249" height="996" loading="lazy"><figcaption><span>REF 01</span>Teletext — dense information organised through colour, blocks and bitmap type.</figcaption></figure>
+                <figure><img src="assets/inspo%203.png" alt="BBC Ceefax index screen with yellow and white listings divided by blue geometric rules" width="926" height="808" loading="lazy"><figcaption><span>REF 02</span>Ceefax — page numbering and rigid columns make hierarchy immediate.</figcaption></figure>
+                <figure><img src="assets/inspo%204.png" alt="Monochrome pixel illustration titled the mirror showing a figure facing a horned reflection" width="2880" height="2500" loading="lazy"><figcaption><span>MOODBOARD</span>An original Figma moodboard image exploring the stark, personal tone around the interface.</figcaption></figure>
+            </div>
+            <aside class="rights-note"><strong>Copyright review required.</strong> The prototype uses third-party game sound effects. Their licensing must be reviewed or the sounds replaced before any public deployment.</aside>
+        </section>
+
+        <section id="convention" class="case-section convention" aria-labelledby="convention-title">
+            <div class="section-heading"><p class="page-number">P103</p><h2 id="convention-title">Rejecting convention,<br>not clarity</h2></div>
+            <div class="trait-grid" role="list">
+                <div role="listitem"><span class="swatch blue"></span><h3>Saturated colour</h3><p>Primary colours act as structure, status and emphasis.</p></div>
+                <div role="listitem"><span class="swatch yellow"></span><h3>Bitmap voice</h3><p>Pixel typography gives display information its distinctive register.</p></div>
+                <div role="listitem"><span class="swatch green"></span><h3>Rigid geometry</h3><p>Strong blocks and columns replace soft, floating surfaces.</p></div>
+                <div role="listitem"><span class="swatch red"></span><h3>Useful consistency</h3><p>Task layouts, primary actions and status colours remain recognisable.</p></div>
+            </div>
+            <p class="wide-note">Contemporary mobile interfaces are varied, and unconventional styling does not have to mean poor usability. Anti-UX deliberately prioritised my taste while retaining the consistency needed to manage tasks without friction.</p>
+        </section>
+
+        <section id="exploration" class="case-section exploration" aria-labelledby="exploration-title">
+            <div class="section-heading"><p class="page-number">P104</p><h2 id="exploration-title">Design exploration</h2><p>The Figma work explored multiple ways to organise the same small set of information. These were visual investigations, not evidence of a formal research or testing programme.</p></div>
+            <div class="iteration-gallery" aria-label="Original Figma interface iterations">
+                <figure><img src="assets/design%201%20(1).png" alt="Interface iteration with coloured task text, large Today's Tasks heading and a red outlined task entry field" width="440" height="956" loading="lazy"><figcaption><span>01</span>Coloured task text and outlined creation controls</figcaption></figure>
+                <figure><img src="assets/design%202%20(1).png" alt="Interface iteration with yellow numerical identifiers, bordered task rows and a compact green Add action" width="441" height="957" loading="lazy"><figcaption><span>02</span>Numerical identifiers separated from task descriptions</figcaption></figure>
+                <figure><img src="assets/design%203%20(1).png" alt="Interface iteration dividing task numbers, descriptions and status labels into three strong blue columns" width="441" height="957" loading="lazy"><figcaption><span>03</span>A dedicated status column and structural blue rules</figcaption></figure>
+                <figure><img src="assets/design%204%20(1).png" alt="Interface iteration with a three-colour status legend, colour-coded task numbers and a full-width creation control" width="441" height="957" loading="lazy"><figcaption><span>04</span>Status legend, coloured numbers and consolidated task rows</figcaption></figure>
+            </div>
+            <ul class="exploration-list">
+                <li>Task representation and numbering</li><li>Coloured text and borders</li><li>Dedicated status columns</li><li>Coloured numerical identifiers</li><li>Status legends</li><li>Creation and destructive actions</li><li>Information hierarchy</li>
+            </ul>
+        </section>
+
+        <section id="product" class="case-section product" aria-labelledby="product-title">
+            <div class="section-heading"><p class="page-number">P105</p><h2 id="product-title">The working product</h2><p>Minimal functionality left room to concentrate on learning the technology and making a personal tool enjoyable to use.</p></div>
+            <div class="product-grid">
+                <ul class="capabilities" aria-label="Implemented functionality">
+                    <li><span>01</span>Create tasks</li><li><span>02</span>Update task state</li><li><span>03</span>Aborted, underway and completed statuses</li><li><span>04</span>Delete individual tasks</li><li><span>05</span>Clear all tasks</li><li><span>06</span>Distinct interaction sounds</li>
+                </ul>
+                <figure class="demo-preview">
+                    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7312221407092834304/" target="_blank" rel="noopener noreferrer" aria-label="Watch the Anti-UX application demonstration on LinkedIn">
+                        <img src="assets/menu.png" alt="Preview of the final Anti-UX task screen" width="441" height="957" loading="lazy">
+                        <span class="demo-preview__play" aria-hidden="true">▶</span>
+                    </a>
+                    <figcaption><strong>Hear the feedback.</strong> Enable sound when watching—the short interaction cues are central to the experience. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7312221407092834304/" target="_blank" rel="noopener noreferrer">Watch the application in action ↗</a></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="reflection" class="case-section reflection" aria-labelledby="reflection-title">
+            <div class="section-heading"><p class="page-number">P106</p><h2 id="reflection-title">Learned on Android.<br>Wanted on iOS.</h2></div>
+            <div class="two-column">
+                <div><p class="lead">Anti-UX achieved its original objective: I learned Jetpack Compose by turning a small technical challenge into a complete, characterful product.</p><p>But as an iOS user, I could not make an Android-only application part of my everyday routine.</p></div>
+                <aside class="future-panel"><p class="section-label">Future—not implemented</p><h3>A cross-platform return</h3><p>I intend to revisit the idea in Flutter and introduce quantitative task types alongside discrete states.</p><ul><li>Reading 7 of 10 pages</li><li>Completing a numerical objective</li><li>Tracking progress towards a personal target</li></ul><p>The goal is greater everyday usefulness without sanding away the personality.</p></aside>
+            </div>
+        </section>
+
+        <nav class="next-project" aria-label="Next case study"><a href="../escape-dark-castle/index.html"><span>Next case study</span><strong>Escape the Dark Castle</strong></a></nav>
+    </main>
+    <footer><p>© <span data-year>2026</span> Ryan Maule</p></footer>
+</body>
+</html>
