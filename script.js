@@ -210,12 +210,7 @@ function createProjectSelectionCard(project, instance) {
     number.className = 'project-selection-card__number';
     number.textContent = project.number;
 
-    const indicator = document.createElement('span');
-    indicator.className = 'project-selection-card__indicator';
-    indicator.setAttribute('aria-hidden', 'true');
-    indicator.textContent = '↻';
-
-    topRow.append(number, indicator);
+    topRow.append(number);
 
     const category = document.createElement('p');
     category.className = 'project-selection-card__category';
@@ -412,6 +407,52 @@ function selectProject(projectId) {
 document.querySelectorAll('[data-project-selection]').forEach((action) => {
     action.addEventListener('click', () => selectProject(action.dataset.projectSelection));
 });
+
+const aboutSection = document.querySelector('#ABOUT');
+const aboutRevealElements = [...document.querySelectorAll('.about-reveal')];
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (prefersReducedMotion.matches) {
+    aboutRevealElements.forEach((element) => element.classList.add('is-visible'));
+} else {
+    const aboutRevealObserver = new IntersectionObserver((entries, revealObserver) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+        });
+    }, { threshold: .14, rootMargin: '0px 0px -8% 0px' });
+
+    aboutRevealElements.forEach((element) => aboutRevealObserver.observe(element));
+}
+
+if (aboutSection && !prefersReducedMotion.matches) {
+    let aboutPointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    aboutSection.addEventListener('pointermove', (event) => {
+        const bounds = aboutSection.getBoundingClientRect();
+        pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
+        pointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
+        if (aboutPointerFrame) return;
+
+        aboutPointerFrame = requestAnimationFrame(() => {
+            aboutSection.style.setProperty('--about-triangle-x', `${(pointerX * 9).toFixed(2)}px`);
+            aboutSection.style.setProperty('--about-triangle-y', `${(pointerY * 7).toFixed(2)}px`);
+            aboutSection.style.setProperty('--about-back-x', `${(pointerX * -5).toFixed(2)}px`);
+            aboutSection.style.setProperty('--about-back-y', `${(pointerY * -4).toFixed(2)}px`);
+            aboutSection.style.setProperty('--about-sit-x', `${(pointerX * 8).toFixed(2)}px`);
+            aboutSection.style.setProperty('--about-sit-y', `${(pointerY * 6).toFixed(2)}px`);
+            aboutPointerFrame = 0;
+        });
+    }, { passive: true });
+
+    aboutSection.addEventListener('pointerleave', () => {
+        ['--about-triangle-x', '--about-triangle-y', '--about-back-x', '--about-back-y', '--about-sit-x', '--about-sit-y']
+            .forEach((property) => aboutSection.style.setProperty(property, '0px'));
+    });
+}
 
 
 const sectionNavigationLinks = [...document.querySelectorAll('header nav a[data-section-link]')];
