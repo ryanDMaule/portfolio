@@ -2339,6 +2339,11 @@
   color: var(--cp-turquoise);
 }
 
+.case-study-navigation a:focus-visible {
+  outline: 2px solid var(--cp-turquoise);
+  outline-offset: -2px;
+}
+
 .case-study-navigation span {
   color: rgba(246, 240, 231, 0.46);
   font-size: 0.72rem;
@@ -3274,5 +3279,337 @@
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Compact editorial refinement */
+@media (min-width: 768px) {
+  .corner-pocket-main {
+    padding-top: clamp(96px, 8vw, 124px);
+    padding-bottom: clamp(48px, 5vw, 76px);
+  }
+
+  .corner-pocket-hero {
+    min-height: auto;
+    padding-bottom: clamp(54px, 7vw, 96px);
+  }
+
+  .hero-screens {
+    min-height: clamp(410px, 42vw, 590px);
+  }
+
+  .challenge-section,
+  .experience-section,
+  .data-section,
+  .identity-section,
+  .build-section,
+  .reflection-section {
+    margin-top: 0;
+    padding-top: clamp(58px, 7vw, 96px);
+    padding-bottom: clamp(64px, 8vw, 110px);
+  }
+
+  .challenge-heading h2,
+  .experience-heading h2,
+  .data-heading h2,
+  .identity-heading h2,
+  .reflection-heading h2 {
+    font-size: clamp(4.7rem, 8.2vw, 8rem);
+    line-height: .8;
+  }
+
+  .build-heading h2 {
+    font-size: clamp(4.5rem, 7.8vw, 7.5rem);
+  }
+
+  .experience-part__heading h3,
+  .data-part__heading h3,
+  .identity-part__heading h3,
+  .identity-reflection h3,
+  .build-part__heading h3,
+  .reflection-part__heading h3 {
+    font-size: clamp(2.8rem, 4.8vw, 5rem);
+    line-height: .9;
+  }
+
+  .challenge-narrative,
+  .experience-introduction,
+  .experience-copy,
+  .data-introduction,
+  .data-copy,
+  .identity-introduction,
+  .identity-copy,
+  .build-introduction,
+  .reflection-introduction,
+  .reflection-copy,
+  .next-iteration__layout,
+  .product-values__layout,
+  .shipping-layout,
+  .application-build__layout {
+    margin-top: clamp(30px, 4vw, 58px);
+  }
+
+  .experience-part,
+  .data-part,
+  .identity-part,
+  .build-part,
+  .reflection-part {
+    margin-top: clamp(64px, 8vw, 112px);
+    padding-top: clamp(34px, 4vw, 54px);
+  }
+
+  .editorial-statement,
+  .data-value-statement {
+    margin: clamp(68px, 8vw, 116px) 0;
+    font-size: clamp(3.6rem, 7vw, 7rem);
+  }
+
+  .interaction-concept,
+  .input-insight-map,
+  .menu-comparison,
+  .logo-gallery,
+  .design-evolution,
+  .navigation-explorations,
+  .game-flow-sequence,
+  .tracking-comparison {
+    margin-top: clamp(38px, 5vw, 72px);
+  }
+
+  .interaction-intro h3 {
+    font-size: clamp(2.8rem, 5vw, 5.2rem);
+  }
+
+  .game-flow-sequence {
+    gap: clamp(28px, 4vw, 54px);
+  }
+
+  .flow-step--play,
+  .flow-step--review {
+    margin-top: clamp(52px, 6vw, 84px);
+  }
+
+  .setup-screens figure:nth-child(2),
+  .setup-screens figure:nth-child(3),
+  .review-screens > figure:nth-child(2) {
+    margin-top: 0;
+  }
+
+  .setup-screens,
+  .review-screens,
+  .navigation-explorations,
+  .design-evolution {
+    gap: clamp(14px, 2vw, 28px);
+  }
+
+  .setup-screens .app-screen-frame,
+  .review-screens .app-screen-frame,
+  .play-screen-feature .app-screen-frame,
+  .implemented-screen .app-screen-frame,
+  .history-screen .app-screen-frame,
+  .donations-screen .app-screen-frame {
+    max-width: 270px;
+  }
+
+  .menu-comparison .app-screen-frame,
+  .statistics-screens .app-screen-frame,
+  .navigation-explorations .app-screen-frame,
+  .design-evolution .app-screen-frame {
+    max-width: 300px;
+  }
+
+  .logo-study__canvas {
+    min-height: 240px;
+    padding: clamp(24px, 3vw, 44px);
+  }
+
+  .flow-insight,
+  .design-insight,
+  .build-closing-statement,
+  .feedback-insight,
+  .product-values__statement,
+  .tracking-statement,
+  .case-study-finale {
+    margin-top: clamp(42px, 5vw, 76px);
+    padding-top: clamp(24px, 3vw, 42px);
+    padding-bottom: clamp(24px, 3vw, 42px);
+  }
+
+  .distribution-statement,
+  .tracking-statement {
+    margin-top: clamp(42px, 5vw, 72px);
+    font-size: clamp(3rem, 5.5vw, 5.7rem);
+  }
+
+  .release-milestone {
+    min-height: 300px;
+    padding: clamp(26px, 3vw, 42px);
+  }
+
+  .rebuild-direction {
+    min-height: 290px;
+    padding: clamp(26px, 3vw, 42px) 0;
+  }
+
+  .rebuild-direction strong {
+    white-space: nowrap;
+    overflow: visible;
+  }
+
+  .case-study-navigation a {
+    min-height: 130px;
+    padding: clamp(24px, 3vw, 42px);
+  }
+
+  .identity-part {
+    margin-top: clamp(60px, 7vw, 96px);
+    padding-top: clamp(38px, 4vw, 58px);
+  }
+
+  .logo-gallery {
+    gap: clamp(18px, 2.5vw, 36px);
+  }
+
+  .logo-study--neon,
+  .logo-study--restrained {
+    margin-top: 0;
+  }
+
+  .early-language,
+  .finished-language,
+  .home-explorations,
+  .navigation-decision,
+  .identity-reflection,
+  .statistics-composition,
+  .record-context,
+  .history-layout,
+  .data-closing-statement {
+    margin-top: clamp(48px, 6vw, 84px);
+  }
+
+  .early-language__screens {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(12px, 1.5vw, 22px);
+    max-width: none;
+    margin-top: 28px;
+  }
+
+  .early-language__screens figure,
+  .early-language__screens figure:nth-child(n) {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .finished-language {
+    padding-top: clamp(34px, 4vw, 54px);
+  }
+
+  .finished-language__screens {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 30px);
+    margin-top: clamp(34px, 4vw, 58px);
+  }
+
+  .finished-study,
+  .finished-study--opponent,
+  .finished-study--type,
+  .finished-study--review,
+  .finished-study--details {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .finished-study .app-screen-frame {
+    width: min(100%, 250px);
+    margin-inline: auto;
+  }
+
+  .home-explorations {
+    gap: clamp(18px, 2.5vw, 38px);
+  }
+
+  .home-study--minimal,
+  .home-study--game {
+    margin-top: 0;
+  }
+
+  .home-study .app-screen-frame {
+    width: min(100%, 270px);
+    margin-inline: auto;
+  }
+
+  .navigation-decision {
+    padding-block: clamp(38px, 4vw, 58px);
+  }
+
+  .navigation-decision > p,
+  .data-closing-statement,
+  .case-study-finale > p:first-child {
+    font-size: clamp(3.2rem, 5.8vw, 6rem);
+  }
+
+  .data-closing-statement {
+    padding-block: clamp(34px, 4vw, 58px);
+  }
+
+  .data-accumulation i {
+    height: 100px;
+  }
+
+  .record-context__structured,
+  .record-context__optional {
+    padding-block: clamp(24px, 3vw, 40px);
+  }
+}
+
+@media (max-width: 767px) {
+  .corner-pocket-main {
+    padding-top: 86px;
+    padding-bottom: 52px;
+  }
+
+  .challenge-section,
+  .experience-section,
+  .data-section,
+  .identity-section,
+  .build-section,
+  .reflection-section {
+    padding-top: 58px;
+    padding-bottom: 70px;
+  }
+
+  .challenge-heading h2,
+  .experience-heading h2,
+  .data-heading h2,
+  .identity-heading h2,
+  .reflection-heading h2,
+  .build-heading h2 {
+    font-size: clamp(3.6rem, 18vw, 5.4rem);
+  }
+
+  .experience-part__heading h3,
+  .data-part__heading h3,
+  .identity-part__heading h3,
+  .identity-reflection h3,
+  .build-part__heading h3,
+  .reflection-part__heading h3 {
+    font-size: clamp(2.5rem, 12vw, 3.8rem);
+  }
+
+  .editorial-statement,
+  .data-value-statement {
+    margin-block: 68px;
+  }
+
+  .experience-part,
+  .data-part,
+  .identity-part,
+  .build-part,
+  .reflection-part {
+    margin-top: 70px;
+  }
+
+  .rebuild-direction strong {
+    white-space: nowrap;
+    overflow: visible;
   }
 }

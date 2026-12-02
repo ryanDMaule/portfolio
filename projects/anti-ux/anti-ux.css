@@ -98,7 +98,8 @@ blockquote p { max-width:920px; margin-bottom:0; font:clamp(2.5rem,6vw,5.5rem)/.
 .next-project a { display:flex; justify-content:space-between; gap:30px; padding:30px; color:var(--paper); text-decoration:none; }
 .next-project span { color:var(--cyan); font:1rem 'VT323',monospace; text-transform:uppercase; }
 .next-project strong { font:clamp(1.8rem,4vw,3.5rem) 'VT323',monospace; text-align:right; text-transform:uppercase; }
-.next-project a:hover,.next-project a:focus-visible { background:var(--yellow); color:#000; outline:none; }
+.next-project a:hover,.next-project a:focus-visible { background:var(--yellow); color:#000; }
+.next-project a:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
 .anti-page footer { padding:28px 32px; border-top:1px solid var(--line); color:var(--muted); text-align:center; }
 @media (max-width:900px) { .iteration-gallery{grid-template-columns:1fr 1fr} }
 @media (max-width:800px) { .anti-hero,.case-section,.page-index,.next-project{width:min(100% - 32px,1320px)} .hero-grid,.two-column,.sound-layout,.product-grid{grid-template-columns:1fr} .hero-media{justify-self:center;width:min(78vw,430px)} .page-index{grid-template-columns:1fr 1fr} .trait-grid{grid-template-columns:1fr 1fr} .signal-strip{align-items:flex-start; flex-direction:column}.signal-strip b{transform:rotate(90deg)} .section-heading h2{font-size:clamp(3.5rem,18vw,6rem)} .reference-gallery{grid-template-columns:1fr 1fr}.reference-gallery__wide{grid-column:1/-1;grid-row:auto}.demo-preview{grid-template-columns:minmax(180px,280px) 1fr} }
