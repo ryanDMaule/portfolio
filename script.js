@@ -17,9 +17,51 @@ hiddenElements.forEach((element) => {
     observer.observe(element);
 });
 
-if (window.location.protocol === 'file:') {
-    console.warn('The external SVG globe mask requires HTTP in Chrome. Using the preserved local-file fallback.');
-    document.documentElement.classList.add('project-globe-file-fallback');
+const usesGlobeCanvasFallback = window.location.protocol === 'file:';
+const globeMaskImage = usesGlobeCanvasFallback ? new Image() : null;
+
+function paintGlobeCanvas(layer, gradient) {
+    if (!usesGlobeCanvasFallback) return;
+
+    layer.dataset.globeStart = gradient.start;
+    layer.dataset.globeEnd = gradient.end;
+
+    let canvas = layer.querySelector('canvas');
+    if (!canvas) {
+        canvas = document.createElement('canvas');
+        canvas.width = 773;
+        canvas.height = 773;
+        canvas.setAttribute('aria-hidden', 'true');
+        layer.appendChild(canvas);
+    }
+
+    if (!globeMaskImage.complete || !globeMaskImage.naturalWidth) return;
+
+    const context = canvas.getContext('2d');
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.globalCompositeOperation = 'source-over';
+    context.drawImage(globeMaskImage, 0, 0, canvas.width, canvas.height);
+    context.globalCompositeOperation = 'source-in';
+
+    const fill = context.createLinearGradient(0, 0, canvas.width, canvas.height);
+    fill.addColorStop(.15, gradient.start);
+    fill.addColorStop(.85, gradient.end);
+    context.fillStyle = fill;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.globalCompositeOperation = 'source-over';
+}
+
+if (usesGlobeCanvasFallback) {
+    document.documentElement.classList.add('project-globe-canvas-fallback');
+    globeMaskImage.addEventListener('load', () => {
+        document.querySelectorAll('.project-globe-layer').forEach((layer) => {
+            paintGlobeCanvas(layer, {
+                start: layer.dataset.globeStart || '#28E8C5',
+                end: layer.dataset.globeEnd || '#C24AC9',
+            });
+        });
+    });
+    globeMaskImage.src = 'images/wireframe-globe-mask.svg';
 }
 
 const projectConfigurations = Object.freeze({
@@ -42,6 +84,24 @@ const projectConfigurations = Object.freeze({
         globeGradient: Object.freeze({ start: '#28E8C5', end: '#C24AC9' }),
         accentColor: '#28E8C5',
     }),
+    diurnus: Object.freeze({
+        id: 'diurnus',
+        name: 'Diurnus',
+        logo: 'projects/diurnus/assets/diurnus_mark%206.svg',
+        description: 'A word-of-the-day application designed to make discovering remarkable language a useful and memorable daily ritual.',
+        screenshots: Object.freeze([
+            { src: 'projects/diurnus/assets/final%20version.png', caption: 'Diurnus final word-of-the-day experience' },
+            { src: 'projects/diurnus/assets/appearance.png', caption: 'Diurnus appearance settings' },
+            { src: 'projects/diurnus/assets/archive.png', caption: 'Diurnus word archive' },
+            { src: 'projects/diurnus/assets/recall.png', caption: 'Diurnus active recall exercise' },
+            { src: 'projects/diurnus/assets/my%20lexicon.png', caption: 'Diurnus personal lexicon' },
+            { src: 'projects/diurnus/assets/widgets.png', caption: 'Diurnus home-screen widgets' },
+        ]),
+        technologies: Object.freeze(['FLUTTER', 'DART', 'UX DESIGN']),
+        caseStudyUrl: 'projects/diurnus/index.html',
+        globeGradient: Object.freeze({ start: '#D08A55', end: '#71351F' }),
+        accentColor: '#C6A16B',
+    }),
     escapeTheDarkCastle: Object.freeze({
         id: 'escape-the-dark-castle',
         name: 'Escape the Dark Castle',
@@ -61,6 +121,22 @@ const projectConfigurations = Object.freeze({
         globeGradient: Object.freeze({ start: '#FFFFFF', end: '#AEB6C2' }),
         accentColor: '#D8DDE3',
     }),
+    antiUx: Object.freeze({
+        id: 'anti-ux',
+        name: 'Anti-UX',
+        logo: null,
+        description: 'A personal Android task manager shaped by Teletext, interaction sound and the freedom of designing for an audience of one.',
+        screenshots: Object.freeze([
+            { src: 'projects/anti-ux/assets/menu.png', caption: 'Anti-UX final task management screen' },
+            { src: 'projects/anti-ux/assets/design%204%20(1).png', caption: 'Anti-UX status legend and task row exploration' },
+            { src: 'projects/anti-ux/assets/design%203%20(1).png', caption: 'Anti-UX dedicated task status column exploration' },
+            { src: 'projects/anti-ux/assets/design%202%20(1).png', caption: 'Anti-UX numbered task layout exploration' },
+        ]),
+        technologies: Object.freeze(['JETPACK COMPOSE', 'KOTLIN', 'INTERACTION DESIGN']),
+        caseStudyUrl: 'projects/anti-ux/index.html',
+        globeGradient: Object.freeze({ start: '#FF2E20', end: '#680A08' }),
+        accentColor: '#FFE600',
+    }),
 });
 
 const projectCardConfigurations = Object.freeze([
@@ -68,6 +144,8 @@ const projectCardConfigurations = Object.freeze([
         id: 'corner-pocket',
         number: '01',
         name: 'Corner Pocket',
+        titleLines: Object.freeze(['Corner', 'Pocket']),
+        category: 'Native Android',
         description: 'A native Android app for tracking pool matches and analysing player performance.',
         technologies: Object.freeze(['Kotlin', 'Android', 'Realm']),
         accentColor: '#28E8C5',
@@ -77,25 +155,22 @@ const projectCardConfigurations = Object.freeze([
         id: 'diurnus',
         number: '02',
         name: 'Diurnus',
+        titleLines: Object.freeze(['Diurnus']),
+        category: 'Language & Learning',
         description: 'A word-of-the-day app designed to make discovering remarkable language a daily ritual.',
         technologies: Object.freeze(['Flutter', 'Dart', 'UX Design']),
-        accentColor: '#A56BE8',
+        accentColor: '#C6A16B',
+        secondaryColor: '#92683F',
+        backgroundTint: '#21170F',
         caseStudyUrl: 'projects/diurnus/index.html',
         selected: false,
     }),
     Object.freeze({
-        id: 'ever-after',
-        number: '03',
-        name: 'Ever After',
-        description: 'A personal audiobook gift app for creating meaningful, recorded stories.',
-        technologies: Object.freeze(['Flutter', 'Dart', 'Audio']),
-        accentColor: '#E7A1AC',
-        selected: false,
-    }),
-    Object.freeze({
         id: 'escape-the-dark-castle',
-        number: '04',
+        number: '03',
         name: 'Escape the Dark Castle',
+        titleLines: Object.freeze(['Escape the', 'Dark Castle']),
+        category: 'Mobile Game',
         description: 'A mobile adaptation of a popular board game developed using Unity and C#.',
         technologies: Object.freeze(['Mobile Game', 'Unity', 'C#']),
         accentColor: '#D8DDE3',
@@ -103,8 +178,10 @@ const projectCardConfigurations = Object.freeze([
     }),
     Object.freeze({
         id: 'anti-ux',
-        number: '05',
+        number: '04',
         name: 'Anti-UX',
+        titleLines: Object.freeze(['Anti-UX']),
+        category: 'Interaction Design',
         description: 'A personal Android task manager shaped by Teletext, interaction sound and an audience of one.',
         technologies: Object.freeze(['Jetpack Compose', 'Kotlin', 'Interaction Design']),
         accentColor: '#FFE600',
@@ -113,14 +190,14 @@ const projectCardConfigurations = Object.freeze([
     }),
 ]);
 
-const selectableProjectIds = new Set(['corner-pocket', 'escape-the-dark-castle']);
-
 function createProjectSelectionCard(project, instance) {
     const card = document.createElement('article');
     card.className = 'project-selection-card';
     card.dataset.projectId = project.id;
     card.dataset.selected = String(project.selected);
     card.style.setProperty('--card-accent', project.accentColor);
+    card.style.setProperty('--card-secondary', project.secondaryColor || project.accentColor);
+    card.style.setProperty('--card-background-tint', project.backgroundTint || '#050506');
     card.setAttribute('role', 'listitem');
 
     const headingId = `project-card-${project.id}-${instance}`;
@@ -136,13 +213,22 @@ function createProjectSelectionCard(project, instance) {
     const indicator = document.createElement('span');
     indicator.className = 'project-selection-card__indicator';
     indicator.setAttribute('aria-hidden', 'true');
-    indicator.textContent = '↗';
+    indicator.textContent = '↻';
 
     topRow.append(number, indicator);
 
+    const category = document.createElement('p');
+    category.className = 'project-selection-card__category';
+    category.textContent = project.category;
+
     const name = document.createElement('h2');
     name.id = headingId;
-    name.textContent = project.name;
+    project.titleLines.forEach((line, index) => {
+        const titleLine = document.createElement('span');
+        titleLine.textContent = line;
+        name.appendChild(titleLine);
+        if (index < project.titleLines.length - 1) name.append(' ');
+    });
 
     const description = document.createElement('p');
     description.className = 'project-selection-card__description';
@@ -160,23 +246,15 @@ function createProjectSelectionCard(project, instance) {
         technologies.appendChild(item);
     });
 
-    card.append(topRow, name, description, divider, technologies);
+    card.append(topRow, category, name, technologies, divider, description);
 
-    if (selectableProjectIds.has(project.id)) {
-        const action = document.createElement('button');
-        action.className = 'project-selection-card__action';
-        action.type = 'button';
-        action.setAttribute('aria-labelledby', headingId);
-        action.setAttribute('aria-pressed', String(project.selected));
-        action.dataset.projectSelection = project.id;
-        card.appendChild(action);
-    } else if (project.caseStudyUrl) {
-        const action = document.createElement('a');
-        action.className = 'project-selection-card__action';
-        action.href = project.caseStudyUrl;
-        action.setAttribute('aria-label', `View the ${project.name} case study`);
-        card.appendChild(action);
-    }
+    const action = document.createElement('button');
+    action.className = 'project-selection-card__action';
+    action.type = 'button';
+    action.setAttribute('aria-labelledby', headingId);
+    action.setAttribute('aria-pressed', String(project.selected));
+    action.dataset.projectSelection = project.id;
+    card.appendChild(action);
 
     return card;
 }
@@ -211,6 +289,7 @@ function updateGlobeGradient(showcase, gradient, shouldTransition) {
         layers.forEach((layer, index) => {
             layer.style.setProperty('--globe-layer-start', gradient.start);
             layer.style.setProperty('--globe-layer-end', gradient.end);
+            paintGlobeCanvas(layer, gradient);
             layer.classList.toggle('is-active', index === 0);
         });
         return;
@@ -220,6 +299,7 @@ function updateGlobeGradient(showcase, gradient, shouldTransition) {
     const nextLayer = layers.find((layer) => layer !== activeLayer);
     nextLayer.style.setProperty('--globe-layer-start', gradient.start);
     nextLayer.style.setProperty('--globe-layer-end', gradient.end);
+    paintGlobeCanvas(nextLayer, gradient);
 
     requestAnimationFrame(() => {
         activeLayer.classList.remove('is-active');
@@ -237,8 +317,17 @@ function applyProjectConfiguration(project, { transition = false } = {}) {
         updateGlobeGradient(showcase, project.globeGradient, transition);
 
         const logo = showcase.querySelector('[data-project-logo]');
-        logo.src = project.logo;
-        logo.alt = project.name;
+        const title = showcase.querySelector('[data-project-title]');
+        title.textContent = project.name;
+        logo.hidden = !project.logo;
+        title.hidden = Boolean(project.logo);
+        if (project.logo) {
+            logo.src = project.logo;
+            logo.alt = project.name;
+        } else {
+            logo.removeAttribute('src');
+            logo.alt = '';
+        }
 
         showcase.querySelector('[data-project-description]').textContent = project.description;
 
@@ -258,6 +347,18 @@ function applyProjectConfiguration(project, { transition = false } = {}) {
             createScreenshotSlide(project.screenshots),
             createScreenshotSlide(project.screenshots, true),
         );
+
+        if (transition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const content = showcase.querySelector('[data-project-content]');
+            content.getAnimations().forEach((animation) => animation.cancel());
+            content.animate(
+                [
+                    { opacity: .38, transform: 'translateY(10px)' },
+                    { opacity: 1, transform: 'translateY(0)' },
+                ],
+                { duration: 360, easing: 'cubic-bezier(.2,.75,.25,1)' },
+            );
+        }
     });
 }
 
@@ -265,22 +366,12 @@ applyProjectConfiguration(projectConfigurations.cornerPocket);
 
 const selectableProjects = Object.freeze({
     'corner-pocket': projectConfigurations.cornerPocket,
+    'diurnus': projectConfigurations.diurnus,
     'escape-the-dark-castle': projectConfigurations.escapeTheDarkCastle,
+    'anti-ux': projectConfigurations.antiUx,
 });
 
 let projectGlobeRotation = 0;
-
-function getVisibleShowcase() {
-    return window.getComputedStyle(document.querySelector('.wide')).display === 'none'
-        ? document.querySelector('.narrow [data-project-showcase]')
-        : document.querySelector('.wide [data-project-showcase]');
-}
-
-function isShowcaseVisible() {
-    const showcase = getVisibleShowcase();
-    const bounds = showcase.getBoundingClientRect();
-    return bounds.top >= 0 && bounds.bottom <= window.innerHeight;
-}
 
 function selectProject(projectId) {
     const project = selectableProjects[projectId];
@@ -291,7 +382,7 @@ function selectProject(projectId) {
 
     applyProjectConfiguration(project, { transition: true });
 
-    projectGlobeRotation += 135;
+    projectGlobeRotation += 110;
     document.querySelectorAll('[data-project-showcase]').forEach((showcase) => {
         showcase.style.setProperty('--project-globe-rotation', `${projectGlobeRotation}deg`);
     });
@@ -303,10 +394,17 @@ function selectProject(projectId) {
         if (action) action.setAttribute('aria-pressed', String(selected));
     });
 
-    if (!isShowcaseVisible()) {
-        getVisibleShowcase().scrollIntoView({
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-            block: 'start',
+    const showcase = document.querySelector('[data-project-showcase]');
+    if (showcase) {
+        const headerHeight = document.querySelector('header')?.offsetHeight ?? 0;
+        const targetTop = showcase.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        requestAnimationFrame(() => {
+            window.scrollTo({
+                top: Math.max(0, targetTop),
+                behavior: reducedMotion ? 'auto' : 'smooth',
+            });
         });
     }
 }

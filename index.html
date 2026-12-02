@@ -166,126 +166,40 @@
     </div>
 
     <section id="PROJECTS">
-        <div class="wide">
-            <div class="wide-container">
-                <div id="project-title-section">
-                    <h1>PROJECTS</h1>
-                    <p>Here are a few of my recent projects, spanning various mediums. Some include case studies for a deeper look into the details and development process.</p>        
+        <div class="projects-container">
+            <div id="project-title-section">
+                <h1>PROJECTS</h1>
+                <p>Select a project to explore its identity, technology and product screens. Open the full case study when you are ready for the details.</p>
+            </div>
+
+            <article class="project-showcase" data-project-showcase data-project-id="corner-pocket" data-reveal aria-live="polite">
+                <div class="project-globe" aria-hidden="true">
+                    <div class="project-globe-rotator">
+                        <div class="project-globe-layer project-globe-layer--current is-active"></div>
+                        <div class="project-globe-layer project-globe-layer--alternate"></div>
+                    </div>
                 </div>
 
-                <article id="wide-project-1" class="project-showcase" data-project-showcase data-project-id="corner-pocket" data-reveal>
-                    <div class="project-globe" aria-hidden="true">
-                        <div class="project-globe-rotator">
-                            <div class="project-globe-layer project-globe-layer--current is-active"></div>
-                            <div class="project-globe-layer project-globe-layer--alternate"></div>
+                <div class="project-showcase__content" data-project-content>
+                    <div class="project-showcase__identity">
+                        <p class="project-showcase__eyebrow">Selected project</p>
+                        <div class="project-showcase__mark">
+                            <img src="images/corner-pocket/CP - logo.svg" data-project-logo alt="Corner Pocket">
+                            <h2 data-project-title>Corner Pocket</h2>
                         </div>
+                        <p class="project-showcase__description" data-project-description>An Android app for pool enthusiasts, designed to track real-life games and generate detailed player statistics. The app offers a seamless experience for recording match data and viewing performance analytics.</p>
+                        <a class="project-showcase__button" data-project-case-study href="projects/corner-pocket/index.html">View case study <span aria-hidden="true">↗</span></a>
                     </div>
-                    <div class="two-columns">
-                        <div class="p-column left-column">
-                            <img src="images/corner-pocket/CP - logo.svg" id="wide-cp_logo-svg" data-project-logo alt="Corner Pocket"/>
-                            <div class="styled-div-project" id="wide-cp-description">
-                                <p data-project-description>An Android app for pool enthusiasts, designed to track real-life games and generate detailed player statistics. The app offers a seamless experience for recording match data and viewing performance analytics.</p>
-                            </div>
-                            <div class="button-container" id="wide-cv-btn-container">
-                                <a class="styled-button" id="wide-cv-btn" data-project-case-study href="projects/corner-pocket/index.html">VIEW CASE STUDY</a>
-                            </div>
-                        </div>
-                        <div class="p-column right-column">
-                            <p class="project-gallery-label">SCREENSHOTS</p>
-                            <div class="logos" id="wide-cp-logos" data-project-gallery>
-                                <div class="logos-slide" id="wide-cp-logos-slide">
-                                    <img src="images/corner-pocket/cp-1.png" alt="Corner Pocket match setup screen"/>
-                                    <img src="images/corner-pocket/cp-2.png" alt="Corner Pocket player selection screen"/>
-                                    <img src="images/corner-pocket/cp-3.png" alt="Corner Pocket match tracking screen"/>
-                                    <img src="images/corner-pocket/cp-4.png" alt="Corner Pocket game details screen"/>
-                                    <img src="images/corner-pocket/cp-5.png" alt="Corner Pocket player statistics screen"/>
-                                    <img src="images/corner-pocket/cp-6.png" alt="Corner Pocket performance chart"/>
-                                    <img src="images/corner-pocket/cp-7.png" alt="Corner Pocket match history screen"/>
-                                </div>
-                                <div class="logos-slide" aria-hidden="true">
-                                    <img src="images/corner-pocket/cp-1.png" alt=""/>
-                                    <img src="images/corner-pocket/cp-2.png" alt=""/>
-                                    <img src="images/corner-pocket/cp-3.png" alt=""/>
-                                    <img src="images/corner-pocket/cp-4.png" alt=""/>
-                                    <img src="images/corner-pocket/cp-5.png" alt=""/>
-                                    <img src="images/corner-pocket/cp-6.png" alt=""/>
-                                    <img src="images/corner-pocket/cp-7.png" alt=""/>
-                                </div>
-                            </div>
 
-                            <div class="row-container" id="wide-cp-skills" data-project-tags>
-                                <p>ANDROID APP</p>
-                                <p>KOTLIN</p>
-                                <p>REALM DATABASE</p>
-                            </div>
-
-                        </div>
-                      </div>
-                </article>
-
-                <div class="project-selection-grid" data-project-selection-grid aria-label="Project list"></div>
-
-            </div>
-
-           
-
-        </div>
-
-        <div class="narrow">
-            <div class="container-projects">
-                <h1 class="sub_title">PROJECTS</h1>
-                <p id="project_overview" class="small_text">Here are a few of my recent projects, spanning various mediums. Some include case studies for a deeper look into the details and development process.</p>
-
-                <article class="project-showcase" data-project-showcase data-project-id="corner-pocket">
-                    <img src="images/corner-pocket/CP - logo.svg" id="cp_logo-svg" data-project-logo alt="Corner Pocket"/>
-                    <div id="project-1">
-                        <div class="project-globe" aria-hidden="true">
-                            <div class="project-globe-rotator">
-                                <div class="project-globe-layer project-globe-layer--current is-active"></div>
-                                <div class="project-globe-layer project-globe-layer--alternate"></div>
-                            </div>
-                        </div>
-
-                    <div class="row-container" data-project-tags>
-                        <p>ANDROID APP</p>
-                        <p>KOTLIN</p>
-                        <p>REALM DATABASE</p>
+                    <div class="project-showcase__visuals">
+                        <p class="project-gallery-label">Product screens</p>
+                        <div class="logos" data-project-gallery></div>
+                        <div class="project-showcase__tags" data-project-tags></div>
                     </div>
-    
-                    <div class="styled-div-project">
-                        <p data-project-description>An Android app for pool enthusiasts, designed to track real-life games and generate detailed player statistics. The app offers a seamless experience for recording match data and viewing performance analytics.</p>
-                    </div>
-    
-                    <div class="button-container">
-                        <a class="styled-button" data-project-case-study href="projects/corner-pocket/index.html">VIEW CASE STUDY</a>
-                    </div>
-    
-                    <p class="project-gallery-label">SCREENSHOTS</p>
-                    <div class="logos" data-project-gallery>
-                        <div class="logos-slide">
-                            <img src="images/corner-pocket/cp-1.png" alt="Corner Pocket match setup screen"/>
-                            <img src="images/corner-pocket/cp-2.png" alt="Corner Pocket player selection screen"/>
-                            <img src="images/corner-pocket/cp-3.png" alt="Corner Pocket match tracking screen"/>
-                            <img src="images/corner-pocket/cp-4.png" alt="Corner Pocket game details screen"/>
-                            <img src="images/corner-pocket/cp-5.png" alt="Corner Pocket player statistics screen"/>
-                            <img src="images/corner-pocket/cp-6.png" alt="Corner Pocket performance chart"/>
-                            <img src="images/corner-pocket/cp-7.png" alt="Corner Pocket match history screen"/>
-                        </div>
-                        <div class="logos-slide" aria-hidden="true">
-                            <img src="images/corner-pocket/cp-1.png" alt=""/>
-                            <img src="images/corner-pocket/cp-2.png" alt=""/>
-                            <img src="images/corner-pocket/cp-3.png" alt=""/>
-                            <img src="images/corner-pocket/cp-4.png" alt=""/>
-                            <img src="images/corner-pocket/cp-5.png" alt=""/>
-                            <img src="images/corner-pocket/cp-6.png" alt=""/>
-                            <img src="images/corner-pocket/cp-7.png" alt=""/>
-                        </div>
-                    </div>
-                    </div>
-                </article>
+                </div>
+            </article>
 
-                <div class="project-selection-grid" data-project-selection-grid aria-label="Project list"></div>
-            </div>
+            <div class="project-selection-grid" data-project-selection-grid aria-label="Select a project"></div>
         </div>
     </section>
 

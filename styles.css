@@ -841,10 +841,16 @@ header {
   opacity: 1;
 }
 
-.project-globe-file-fallback .project-globe-layer {
-  background: url('images/wireframe-globe.svg') center/cover no-repeat;
+.project-globe-canvas-fallback .project-globe-layer {
+  background: none;
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+.project-globe-canvas-fallback .project-globe-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 #project-1 > :not(.project-globe) {
@@ -1194,11 +1200,6 @@ header {
   mask-size: contain;
 }
 
-.project-globe-file-fallback #wide-project-1 .project-globe-layer {
-  background-position: left center;
-  background-size: contain;
-}
-
 .project-selection-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1209,6 +1210,8 @@ header {
 
 .project-selection-card {
   --card-accent: #28e8c5;
+  --card-secondary: var(--card-accent);
+  --card-background-tint: #050506;
   position: relative;
   isolation: isolate;
   min-height: 210px;
@@ -1216,7 +1219,7 @@ header {
   padding: clamp(20px, 2.2vw, 30px);
   border: 1px solid var(--card-accent);
   border-radius: 2px;
-  background: #050506;
+  background: linear-gradient(135deg, #050506 0 62%, var(--card-background-tint) 100%);
   color: #fff;
 }
 
@@ -1226,7 +1229,7 @@ header {
   inset: -55% -22%;
   content: '';
   background:
-    conic-gradient(from 206deg at 72% 76%, transparent 0deg 27deg, color-mix(in srgb, var(--card-accent) 82%, transparent) 43deg, color-mix(in srgb, var(--card-accent) 22%, transparent) 58deg, transparent 75deg 360deg),
+    conic-gradient(from 206deg at 72% 76%, transparent 0deg 27deg, color-mix(in srgb, var(--card-secondary) 82%, transparent) 43deg, color-mix(in srgb, var(--card-accent) 22%, transparent) 58deg, transparent 75deg 360deg),
     conic-gradient(from 26deg at 26% 18%, transparent 0deg 38deg, color-mix(in srgb, var(--card-accent) 58%, transparent) 55deg, transparent 77deg 360deg),
     radial-gradient(ellipse 70% 20% at 82% 68%, color-mix(in srgb, var(--card-accent) 48%, transparent), transparent 74%);
   filter: blur(14px);
@@ -1710,4 +1713,87 @@ header {
   opacity: 1;
   filter: blur(0);
   transform: translateX(0);
+}
+
+/* Interactive project explorer */
+#PROJECTS { padding: clamp(76px, 9vw, 140px) 0; overflow-x: clip; }
+.projects-container { width: min(1440px, calc(100% - 64px)); margin-inline: auto; }
+.projects-container #project-title-section h1 { font-family: bold; font-size: clamp(5rem, 12vw, 10.5rem); line-height: .78; }
+.projects-container #project-title-section p { width: min(620px, 100%); margin-top: 28px; color: rgba(255,255,255,.72); font-size: clamp(1rem,1.4vw,1.2rem); line-height: 1.55; }
+.projects-container .project-showcase { position: relative; isolation: isolate; min-height: 680px; margin-top: clamp(64px,8vw,110px); overflow: visible; border: 0; background: transparent; box-shadow: none; scroll-margin-top: 100px; }
+.projects-container .project-globe { inset: 4% auto auto 24%; width: min(66vw,900px); aspect-ratio: 1; opacity: .76; }
+.projects-container .project-globe-rotator { inset: 0; width: 100%; height: 100%; }
+.projects-container .project-globe-layer { -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+.project-showcase__content { position: relative; z-index: 1; display: grid; min-height: 680px; grid-template-columns: minmax(310px,.78fr) minmax(0,1.5fr); gap: clamp(38px,5vw,78px); align-items: center; padding: clamp(42px,6vw,88px); }
+.project-showcase__identity { display: flex; min-width: 0; align-items: flex-start; flex-direction: column; }
+.project-showcase__eyebrow,.projects-container .project-gallery-label { margin: 0 0 18px; color: var(--project-accent); font-family: Akshar; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.project-showcase__mark { width: min(100%,440px); }
+.project-showcase__mark img { display: block; width: auto; max-width: min(100%,400px); max-height: 156px; object-fit: contain; object-position: left center; }
+.project-showcase[data-project-id='diurnus'] .project-showcase__mark img { width: min(100%,420px); height: auto; }
+.project-showcase[data-project-id='escape-the-dark-castle'] .project-showcase__mark img { width: min(100%,350px); }
+.project-showcase__mark h2 { margin: 0; color: #fff; font-family: bold; font-size: clamp(3.5rem,6.6vw,7.5rem); letter-spacing: -.035em; line-height: .78; overflow-wrap: anywhere; text-transform: uppercase; }
+.project-showcase__description { max-width: 42ch; margin: clamp(30px,4vw,52px) 0 0; color: rgba(255,255,255,.82); font-family: Akshar; font-size: clamp(1.05rem,1.45vw,1.3rem); line-height: 1.55; }
+.project-showcase__button { display: inline-flex; gap: 22px; align-items: center; margin-top: 32px; padding: 14px 18px; border: 1px solid var(--project-accent); background: color-mix(in srgb,var(--project-accent) 8%,#050505); color: #fff; font-family: Akshar; font-weight: 700; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
+.project-showcase__button:hover,.project-showcase__button:focus-visible { background: var(--project-accent); color: #050505; outline: 2px solid #fff; outline-offset: 4px; }
+.project-showcase__visuals { min-width: 0; }
+.projects-container .logos { width: 100%; margin: 0; padding: clamp(24px,3.2vw,48px) 0; border: 1px solid rgba(255,255,255,.46); background: rgba(0,0,0,.86); }
+.projects-container .logos-slide img { width: auto; height: clamp(300px,34vw,500px); max-height: none; margin: 0 clamp(16px,2vw,30px); object-fit: contain; }
+.project-showcase__tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.project-showcase__tags p { margin: 0; padding: 9px 13px; border: 1px solid color-mix(in srgb,var(--project-accent) 48%,rgba(255,255,255,.22)); background: rgba(0,0,0,.72); color: rgba(255,255,255,.88); font-family: Akshar; font-size: .78rem; letter-spacing: .08em; }
+.projects-container .project-selection-grid { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(110px,10vw,160px); row-gap: clamp(46px,5vw,76px); margin: clamp(56px,7vw,96px) 0 0; padding: 0; }
+.projects-container .project-selection-card { display: flex; min-height: clamp(430px,38vw,540px); overflow: visible; padding: clamp(34px,4vw,62px); flex-direction: column; transition: border-color .2s ease,box-shadow .2s ease,transform .2s ease; }
+.projects-container .project-selection-card::before { inset: 0; filter: blur(18px); }
+.projects-container .project-selection-card::after { pointer-events: none; }
+.projects-container .project-selection-card__top { position: relative; min-height: 42px; }
+.projects-container .project-selection-card__top::after { position: absolute; top: -14px; right: -14px; width: 42px; height: 42px; border-top: 2px solid var(--card-accent); border-right: 2px solid var(--card-secondary); content: ''; opacity: .9; }
+.projects-container .project-selection-card__number { font-size: .78rem; font-weight: 700; letter-spacing: .19em; }
+.projects-container .project-selection-card__category { margin: clamp(42px,5vw,70px) 0 14px; color: var(--card-accent); font-family: Akshar; font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.projects-container .project-selection-card h2 { position: relative; z-index: 4; width: 122%; margin: 0; font-size: clamp(4.5rem,7.2vw,7.8rem); letter-spacing: -.055em; line-height: .76; overflow: visible; overflow-wrap: normal; white-space: normal; }
+.projects-container .project-selection-card h2 span { display: block; white-space: nowrap; }
+.projects-container .project-selection-card[data-project-id='diurnus'] h2 { font-size: clamp(5.4rem,8.4vw,9.2rem); }
+.projects-container .project-selection-card[data-project-id='escape-the-dark-castle'] h2 { font-size: clamp(3.6rem,5.6vw,6.1rem); }
+.projects-container .project-selection-card[data-project-id='anti-ux'] h2 { font-size: clamp(5.2rem,8vw,8.8rem); }
+.projects-container .project-selection-card__technologies { gap: 10px clamp(16px,2vw,26px); margin-top: clamp(22px,3vw,38px); }
+.projects-container .project-selection-card__technologies li { color: var(--card-accent); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.projects-container .project-selection-card__technologies li::before { width: 6px; height: 6px; }
+.projects-container .project-selection-card__divider { margin-top: auto; }
+.projects-container .project-selection-card__description { max-width: 34ch; margin-top: 0; color: rgba(255,255,255,.48); font-size: .9rem; line-height: 1.45; }
+.projects-container .project-selection-card__action { right: -22%; width: 122%; }
+.projects-container .project-selection-card:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(0,0,0,.34),inset 0 0 34px color-mix(in srgb,var(--card-accent) 10%,transparent); }
+.projects-container .project-selection-card[data-selected='true'] { border-width: 2px; box-shadow: 0 0 0 1px color-mix(in srgb,var(--card-accent) 35%,transparent),inset 0 0 44px color-mix(in srgb,var(--card-accent) 15%,transparent); }
+.projects-container .project-selection-card[data-selected='true'] .project-selection-card__indicator { border-color: var(--card-accent); background: var(--card-accent); color: #050505; transform: rotate(90deg); }
+.projects-container .project-selection-card__indicator { transition: background .2s ease,color .2s ease,transform .35s ease; }
+
+@media (max-width: 900px) {
+  .projects-container .project-showcase,.project-showcase__content { min-height: auto; }
+  .project-showcase__content { grid-template-columns: minmax(0,1fr); padding: clamp(32px,7vw,58px); }
+  .projects-container .project-globe { top: 5%; left: 8%; width: 92%; }
+  .project-showcase__identity { max-width: 620px; }
+  .projects-container .project-selection-grid { column-gap: 46px; }
+  .projects-container .project-selection-card { min-height: 400px; padding: 34px; }
+  .projects-container .project-selection-card h2 { font-size: clamp(3.6rem,8.2vw,5.4rem); }
+  .projects-container .project-selection-card[data-project-id='diurnus'] h2,.projects-container .project-selection-card[data-project-id='anti-ux'] h2 { font-size: clamp(4rem,9vw,6rem); }
+  .projects-container .project-selection-card[data-project-id='escape-the-dark-castle'] h2 { font-size: clamp(3rem,6.8vw,4.6rem); }
+}
+
+@media (max-width: 767px) {
+  #PROJECTS { padding-block: 70px; }
+  .projects-container { width: min(100% - 32px,1440px); }
+  .projects-container #project-title-section h1 { font-size: clamp(4.2rem,23vw,7rem); }
+  .projects-container .project-showcase { margin-top: 52px; }
+  .project-showcase__content { gap: 46px; padding: 30px 20px 34px; }
+  .project-showcase__mark h2 { font-size: clamp(3.2rem,18vw,5.4rem); }
+  .projects-container .logos-slide img { height: min(102vw,430px); margin-inline: 14px; }
+  .projects-container .project-selection-grid { grid-template-columns: minmax(0,1fr); gap: 16px; margin: 38px 0 0; }
+  .projects-container .project-selection-card { min-height: 390px; padding: 30px; }
+  .projects-container .project-selection-card h2 { width: 108%; font-size: clamp(3.8rem,17vw,5.4rem); }
+  .projects-container .project-selection-card[data-project-id='diurnus'] h2,.projects-container .project-selection-card[data-project-id='anti-ux'] h2 { font-size: clamp(4.2rem,19vw,6rem); }
+  .projects-container .project-selection-card[data-project-id='escape-the-dark-castle'] h2 { font-size: clamp(3.15rem,14vw,4.8rem); }
+  .projects-container .project-selection-card__action { right: -8%; width: 108%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-container .project-selection-card,.projects-container .project-selection-card__indicator,.project-showcase__button { transition: none; }
+  .projects-container .project-selection-card:hover { transform: none; }
+  .projects-container .logos-slide { animation: none; }
 }
