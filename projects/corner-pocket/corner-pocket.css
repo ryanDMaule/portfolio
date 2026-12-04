@@ -11,7 +11,7 @@
 }
 
 .corner-pocket-page {
-  min-width: 320px;
+  min-width: 0;
   overflow-x: clip;
   background:
     radial-gradient(circle at 82% 16%, rgba(116, 42, 178, 0.2), transparent 28rem),
@@ -42,6 +42,16 @@
   width: min(1440px, calc(100% - 40px));
   margin: 0 auto;
   padding: clamp(112px, 10vw, 156px) 0 clamp(72px, 9vw, 132px);
+}
+
+@media (max-width: 900px) {
+  .corner-pocket-main {
+    contain: inline-size layout;
+  }
+
+  .corner-pocket-page .site-header {
+    width: 100vw;
+  }
 }
 
 .corner-pocket-hero {
@@ -3156,7 +3166,7 @@
   .build-closing-statement {
     margin-top: 136px;
     padding-block: 72px;
-    font-size: clamp(3rem, 14.5vw, 4.95rem);
+    font-size: clamp(2.35rem, 11.7vw, 4.95rem);
     line-height: 0.81;
   }
 
@@ -3270,6 +3280,57 @@
     border-left: 0;
     text-align: left;
   }
+
+  .experience-heading h2,
+  .interaction-intro h3 {
+    font-size: clamp(2.55rem, 12vw, 4.4rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .corner-pocket-hero,
+  .challenge-heading,
+  .interaction-intro,
+  .design-insight,
+  .experience-heading,
+  .experience-part__heading,
+  .experience-introduction,
+  .data-heading,
+  .data-part__heading,
+  .data-introduction,
+  .input-insight-map,
+  .play-screen-feature,
+  .identity-heading,
+  .identity-part__heading,
+  .build-heading,
+  .build-part__heading,
+  .reflection-heading,
+  .reflection-part__heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .input-insight-map,
+  .play-screen-feature {
+    gap: 48px;
+  }
+
+  .data-accumulation {
+    flex-direction: row;
+  }
+
+  .data-accumulation i {
+    width: auto;
+    height: 1px;
+    margin: 0 18px;
+    flex: 1;
+    background: linear-gradient(90deg, var(--cp-orange), var(--cp-turquoise));
+  }
+
+  .resulting-insights,
+  .play-screen-feature__copy {
+    width: 100%;
+    max-width: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3280,6 +3341,35 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Keep the compact desktop refinement from reintroducing wide desktop grids on tablets. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .corner-pocket-hero,
+  .challenge-heading,
+  .interaction-intro,
+  .design-insight,
+  .experience-heading,
+  .experience-part__heading,
+  .experience-introduction,
+  .data-heading,
+  .data-part__heading,
+  .data-introduction,
+  .input-insight-map,
+  .play-screen-feature,
+  .identity-heading,
+  .identity-part__heading,
+  .build-heading,
+  .build-part__heading,
+  .reflection-heading,
+  .reflection-part__heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .input-insight-map,
+  .play-screen-feature { gap: 48px; }
+  .resulting-insights,
+  .play-screen-feature__copy { width: 100%; max-width: none; }
 }
 
 /* Compact editorial refinement */
@@ -3611,5 +3701,67 @@
   .rebuild-direction strong {
     white-space: nowrap;
     overflow: visible;
+  }
+
+  .experience-heading h2,
+  .interaction-intro h3 {
+    font-size: clamp(2.35rem, 10.8vw, 4.4rem);
+  }
+
+  .build-closing-statement {
+    font-size: clamp(2.35rem, 11.7vw, 4.95rem);
+  }
+
+  .feedback-insight {
+    font-size: clamp(2.2rem, 10.6vw, 4.8rem);
+  }
+
+  .rebuild-direction {
+    width: calc(100% - 48px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .corner-pocket-hero,
+  .challenge-heading,
+  .interaction-intro,
+  .design-insight,
+  .experience-heading,
+  .experience-part__heading,
+  .experience-introduction,
+  .data-heading,
+  .data-part__heading,
+  .data-introduction,
+  .input-insight-map,
+  .play-screen-feature,
+  .statistics-composition,
+  .next-iteration__layout,
+  .identity-heading,
+  .identity-part__heading,
+  .build-heading,
+  .build-part__heading,
+  .reflection-heading,
+  .reflection-part__heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .input-insight-map,
+  .play-screen-feature,
+  .statistics-composition,
+  .next-iteration__layout { gap: 48px; }
+  .resulting-insights,
+  .play-screen-feature__copy { width: 100%; max-width: none; }
+
+  .statistics-screen,
+  .statistics-screen--overview,
+  .statistics-screen--filters {
+    width: min(100%, 360px);
+    margin-inline: auto;
+    transform: none;
+  }
+
+  .hero-screens {
+    width: min(100%, 680px);
+    margin-inline: auto;
   }
 }

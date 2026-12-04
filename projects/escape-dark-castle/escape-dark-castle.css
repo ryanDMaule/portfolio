@@ -740,6 +740,13 @@ html {
 }
 
 @media (max-width: 767px) {
+  .motion-ready .castle-hero__visual[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
   .dark-castle-page .site-header {
     padding-inline: 18px;
   }

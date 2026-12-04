@@ -1229,6 +1229,12 @@
     grid-template-columns: 1fr;
   }
 
+  .case-study-contents a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
   .section-heading,
   .original-idea__layout {
     grid-template-columns: 1fr;

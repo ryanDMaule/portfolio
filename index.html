@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ryan Maule</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-navigation.css">
     <script defer src="script.js"></script>
+    <script defer src="mobile-navigation.js"></script>
 </head>
 
 <body id="top">
@@ -15,7 +17,8 @@
                 <img src="images/rm-logo.svg" alt="" width="163" height="200">
             </a>
 
-            <nav class="primary-navigation" aria-label="Primary navigation">
+            <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+            <nav class="primary-navigation" id="primary-navigation" data-mobile-open="false" aria-label="Primary navigation">
                 <a href="#ABOUT" data-section-link>
                     <span class="nav-number">01 /</span>
                     <span class="nav-label">ABOUT</span>

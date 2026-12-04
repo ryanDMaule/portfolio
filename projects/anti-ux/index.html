@@ -7,7 +7,9 @@
     <title>Anti-UX Case Study — Ryan Maule</title>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="anti-ux.css">
+    <link rel="stylesheet" href="../../mobile-navigation.css">
     <script defer src="anti-ux.js"></script>
+    <script defer src="../../mobile-navigation.js"></script>
 </head>
 <body class="anti-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -15,7 +17,8 @@
         <a href="../../index.html" class="logo" aria-label="Return to the portfolio homepage">
             <img src="../../images/rm-logo.svg" alt="" width="163" height="200">
         </a>
-        <nav class="primary-navigation" aria-label="Primary navigation">
+        <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="anti-ux-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+        <nav class="primary-navigation" id="anti-ux-navigation" data-mobile-open="false" aria-label="Primary navigation">
             <a href="../../index.html#ABOUT"><span class="nav-number">01 /</span><span class="nav-label">ABOUT</span></a>
             <a href="../../index.html#PROJECTS"><span class="nav-number">02 /</span><span class="nav-label">PROJECTS</span></a>
             <a href="../../index.html#CONTACT"><span class="nav-number">03 /</span><span class="nav-label">CONTACT</span></a>

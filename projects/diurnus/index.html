@@ -8,7 +8,9 @@
     <title>Diurnus Case Study — Ryan Maule</title>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="diurnus.css">
+    <link rel="stylesheet" href="../../mobile-navigation.css">
     <script defer src="diurnus.js"></script>
+    <script defer src="../../mobile-navigation.js"></script>
 </head>
 
 <body class="case-study-page">
@@ -17,7 +19,8 @@
             <img src="../../images/rm-logo.svg" alt="" width="163" height="200">
         </a>
 
-        <nav class="primary-navigation" aria-label="Primary navigation">
+        <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="diurnus-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+        <nav class="primary-navigation" id="diurnus-navigation" data-mobile-open="false" aria-label="Primary navigation">
             <a href="../../index.html#ABOUT">
                 <span class="nav-number">01 /</span>
                 <span class="nav-label">ABOUT</span>
