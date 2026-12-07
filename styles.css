@@ -1917,14 +1917,25 @@ header {
 @media (max-width: 767px) {
   #HERO {
     display: flex;
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100svh;
     height: auto;
-    padding: calc(94px + env(safe-area-inset-top)) 20px 28px;
+    padding: calc(72px + env(safe-area-inset-top)) 20px max(18px, env(safe-area-inset-bottom));
     flex-direction: column;
-    background:
-      linear-gradient(rgba(5, 5, 5, .72), rgba(5, 5, 5, .72)),
-      url('images/noise-block.png') top left,
-      #050505;
+    justify-content: space-evenly;
+    gap: clamp(10px, 2.5svh, 24px);
+    background: #050505;
+  }
+
+  #HERO::before {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: url('images/noise-block.png') top left;
+    content: '';
+    opacity: .42;
+    mix-blend-mode: screen;
+    pointer-events: none;
   }
 
   .hero-role {
@@ -1947,7 +1958,7 @@ header {
 
   .hero-artwork {
     z-index: 1;
-    top: calc(128px + env(safe-area-inset-top));
+    top: clamp(calc(112px + env(safe-area-inset-top)), calc(20svh + env(safe-area-inset-top)), calc(170px + env(safe-area-inset-top)));
     right: -22%;
     bottom: auto;
     left: auto;
@@ -1955,19 +1966,19 @@ header {
     height: auto;
     aspect-ratio: 533 / 392;
     background: none;
-    opacity: .76;
+    opacity: .7;
     transform: none;
     filter: none;
     -webkit-mask-image:
       linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 78%, rgba(0,0,0,.45) 91%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 72%, rgba(0,0,0,.45) 88%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 58%, rgba(0,0,0,.35) 78%, transparent 100%);
     -webkit-mask-position: center, center;
     -webkit-mask-repeat: no-repeat, no-repeat;
     -webkit-mask-size: 100% 100%, 100% 100%;
     -webkit-mask-composite: source-in;
     mask-image:
       linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 78%, rgba(0,0,0,.45) 91%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 72%, rgba(0,0,0,.45) 88%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 58%, rgba(0,0,0,.35) 78%, transparent 100%);
     mask-position: center, center;
     mask-repeat: no-repeat, no-repeat;
     mask-size: 100% 100%, 100% 100%;
@@ -2003,10 +2014,19 @@ header {
     top: auto;
     left: auto;
     color: #fff;
+    background: none;
     font-size: clamp(5.6rem, 29vw, 7.8rem);
     line-height: .7;
-    -webkit-text-stroke: 0;
-    text-shadow: 0 3px 24px rgba(0, 0, 0, .72);
+    opacity: 1;
+    filter: none;
+    mix-blend-mode: normal;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-mask-image: none;
+    mask-image: none;
+    -webkit-text-fill-color: #fff;
+    -webkit-text-stroke: 0 transparent;
+    text-shadow: none;
   }
 
   .hero-name .hero-name__last {
@@ -2016,10 +2036,19 @@ header {
     bottom: auto;
     margin-top: -.02em;
     color: transparent;
+    background: none;
     font-size: clamp(5.6rem, 29vw, 7.8rem);
     line-height: .7;
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, .92);
-    text-shadow: 0 3px 24px rgba(0, 0, 0, .72);
+    opacity: 1;
+    filter: none;
+    mix-blend-mode: normal;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-mask-image: none;
+    mask-image: none;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+    text-shadow: none;
   }
 
   .hero-name {
@@ -2030,9 +2059,13 @@ header {
     order: 2;
     width: 100%;
     height: auto;
-    margin-top: 40px;
+    margin-top: 0;
     font-family: bold, sans-serif;
     line-height: .7;
+    isolation: isolate;
+    opacity: 1;
+    filter: none;
+    mix-blend-mode: normal;
   }
 
   .hero-name span {
@@ -2051,7 +2084,7 @@ header {
     left: auto;
     display: block;
     width: min(76%, 330px);
-    margin-top: 26px;
+    margin-top: 0;
     color: rgba(255, 255, 255, .82);
     font-family: Akshar, sans-serif;
     font-size: clamp(1rem, 4.6vw, 1.18rem);
@@ -2067,7 +2100,7 @@ header {
     order: 4;
     width: max-content;
     min-height: 44px;
-    margin-top: 14px;
+    margin-top: 0;
     padding: 10px 0 11px;
   }
 
