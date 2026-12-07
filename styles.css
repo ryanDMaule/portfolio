@@ -131,7 +131,7 @@ header {
   width: 92px;
   height: 38px;
   justify-content: center;
-  gap: 9px;
+  gap: 0;
   padding: 0 14px;
   border: 1px solid #28e8c5;
   border-radius: 0;
@@ -145,11 +145,6 @@ header {
   border-color: #6fffe4;
   background: #6fffe4;
   color: #050505;
-}
-
-.cv-arrow {
-  font-size: 15px;
-  line-height: 1;
 }
 
 #HERO {
@@ -256,6 +251,10 @@ header {
   height: 4px;
   margin-bottom: 20px;
   background: #20ead7;
+}
+
+.hero-intro {
+  display: none;
 }
 
 .hero-name {
@@ -1721,7 +1720,7 @@ header {
 .project-showcase[data-project-id='escape-the-dark-castle'] .project-showcase__mark img { width: min(100%,350px); }
 .project-showcase__mark h2 { margin: 0; color: #fff; font-family: bold; font-size: clamp(3.5rem,6.6vw,7.5rem); letter-spacing: -.035em; line-height: .78; overflow-wrap: anywhere; text-transform: uppercase; }
 .project-showcase__description { max-width: 42ch; margin: clamp(30px,4vw,52px) 0 0; color: rgba(255,255,255,.82); font-family: Akshar; font-size: clamp(1.05rem,1.45vw,1.3rem); line-height: 1.55; }
-.project-showcase__button { display: inline-flex; gap: 22px; align-items: center; margin-top: 32px; padding: 14px 18px; border: 1px solid var(--project-accent); background: color-mix(in srgb,var(--project-accent) 8%,#050505); color: #fff; font-family: Akshar; font-weight: 700; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
+.project-showcase__button { display: inline-flex; align-items: center; justify-content: center; margin-top: 32px; padding: 14px 18px; border: 1px solid var(--project-accent); background: color-mix(in srgb,var(--project-accent) 8%,#050505); color: #fff; font-family: Akshar; font-weight: 700; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
 .project-showcase__button:hover,.project-showcase__button:focus-visible { background: var(--project-accent); color: #050505; outline: 2px solid #fff; outline-offset: 4px; }
 .project-showcase__visuals { min-width: 0; }
 .projects-container .logos { width: 100%; margin: 0; padding: clamp(24px,3.2vw,48px) 0; border: 1px solid rgba(255,255,255,.46); background: rgba(0,0,0,.86); }
@@ -1917,55 +1916,159 @@ header {
 /* Dedicated mobile composition */
 @media (max-width: 767px) {
   #HERO {
-    min-height: max(720px, 100svh);
+    display: flex;
+    min-height: 0;
+    height: auto;
+    padding: calc(94px + env(safe-area-inset-top)) 20px 28px;
+    flex-direction: column;
+    background:
+      linear-gradient(rgba(5, 5, 5, .72), rgba(5, 5, 5, .72)),
+      url('images/noise-block.png') top left,
+      #050505;
   }
 
   .hero-role {
-    top: calc(88px + env(safe-area-inset-top));
-    left: 20px;
-    max-width: calc(100% - 40px);
-    font-size: clamp(.7rem, 3.35vw, .9rem);
-    letter-spacing: .12em;
-    line-height: 1.45;
+    position: relative;
+    z-index: 7;
+    top: auto;
+    left: auto;
+    order: 1;
+    max-width: min(100%, 340px);
+    font-size: clamp(.68rem, 3vw, .82rem);
+    letter-spacing: .14em;
+    line-height: 1.5;
   }
 
   .hero-role span {
-    width: 30px;
-    height: 3px;
-    margin-bottom: 12px;
+    width: 34px;
+    height: 2px;
+    margin-bottom: 11px;
   }
 
   .hero-artwork {
-    top: calc(126px + env(safe-area-inset-top));
-    right: 0;
-    bottom: 80px;
-    left: 0;
-    width: 100%;
+    z-index: 1;
+    top: calc(128px + env(safe-area-inset-top));
+    right: -22%;
+    bottom: auto;
+    left: auto;
+    width: min(118vw, 480px);
+    height: auto;
+    aspect-ratio: 533 / 392;
+    background: none;
+    opacity: .76;
     transform: none;
+    filter: none;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 78%, rgba(0,0,0,.45) 91%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 72%, rgba(0,0,0,.45) 88%, transparent 100%);
+    -webkit-mask-position: center, center;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    -webkit-mask-size: 100% 100%, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 78%, rgba(0,0,0,.45) 91%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 72%, rgba(0,0,0,.45) 88%, transparent 100%);
+    mask-position: center, center;
+    mask-repeat: no-repeat, no-repeat;
+    mask-size: 100% 100%, 100% 100%;
+    mask-composite: intersect;
+  }
+
+  .hero-artwork::before,
+  .hero-artwork::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: url('images/ETDC/brutalist weave.svg') center / contain no-repeat;
+  }
+
+  .hero-artwork::before {
+    filter: brightness(0) saturate(100%) invert(85%) sepia(50%) saturate(1250%) hue-rotate(110deg) brightness(95%) contrast(90%);
+  }
+
+  .hero-artwork::after {
+    filter: brightness(0) saturate(100%) invert(39%) sepia(82%) saturate(1750%) hue-rotate(208deg) brightness(82%) contrast(96%);
+    -webkit-mask: linear-gradient(115deg, transparent 18%, #000 43%, #000 62%, transparent 86%) 100% 50% / 220% 100% no-repeat;
+    mask: linear-gradient(115deg, transparent 18%, #000 43%, #000 62%, transparent 86%) 100% 50% / 220% 100% no-repeat;
+    animation: mobile-hero-weave-colour 16s cubic-bezier(.45,0,.55,1) infinite alternate;
+    will-change: filter, -webkit-mask-position, mask-position;
   }
 
   .hero-artwork img {
-    object-fit: contain;
-    object-position: center center;
+    display: none;
   }
 
-  .hero-name__first {
-    top: 28%;
-    left: 16px;
-    font-size: clamp(5.8rem, 30vw, 8rem);
+  .hero-name .hero-name__first {
+    position: relative;
+    top: auto;
+    left: auto;
+    color: #fff;
+    font-size: clamp(5.6rem, 29vw, 7.8rem);
+    line-height: .7;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 3px 24px rgba(0, 0, 0, .72);
   }
 
-  .hero-name__last {
-    right: 14px;
-    bottom: 17%;
-    font-size: clamp(5.4rem, 27vw, 7.5rem);
+  .hero-name .hero-name__last {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: -.02em;
+    color: transparent;
+    font-size: clamp(5.6rem, 29vw, 7.8rem);
+    line-height: .7;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, .92);
+    text-shadow: 0 3px 24px rgba(0, 0, 0, .72);
+  }
+
+  .hero-name {
+    position: relative;
+    z-index: 5;
+    inset: auto;
+    display: block;
+    order: 2;
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    font-family: bold, sans-serif;
+    line-height: .7;
+  }
+
+  .hero-name span {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .hero-intro {
+    position: relative;
+    z-index: 9;
+    order: 3;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    display: block;
+    width: min(76%, 330px);
+    margin-top: 26px;
+    color: rgba(255, 255, 255, .82);
+    font-family: Akshar, sans-serif;
+    font-size: clamp(1rem, 4.6vw, 1.18rem);
+    line-height: 1.48;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .9);
   }
 
   .hero-cta {
-    bottom: max(28px, env(safe-area-inset-bottom));
-    left: 20px;
+    position: relative;
+    z-index: 10;
+    bottom: auto;
+    left: auto;
+    order: 4;
+    width: max-content;
     min-height: 44px;
-    padding: 10px 0 12px;
+    margin-top: 14px;
+    padding: 10px 0 11px;
   }
 
   #ABOUT {
@@ -2233,6 +2336,22 @@ header {
   }
 }
 
+@keyframes mobile-hero-weave-colour {
+  0% {
+    filter: brightness(0) saturate(100%) invert(45%) sepia(92%) saturate(1600%) hue-rotate(181deg) brightness(88%) contrast(94%);
+    -webkit-mask-position: 100% 50%;
+    mask-position: 100% 50%;
+  }
+  50% {
+    filter: brightness(0) saturate(100%) invert(39%) sepia(82%) saturate(1750%) hue-rotate(208deg) brightness(82%) contrast(96%);
+  }
+  100% {
+    filter: brightness(0) saturate(100%) invert(33%) sepia(75%) saturate(1550%) hue-rotate(235deg) brightness(84%) contrast(94%);
+    -webkit-mask-position: 0% 50%;
+    mask-position: 0% 50%;
+  }
+}
+
 @media (max-width: 359px) {
   .about-discipline h3,
   .about-discipline--design h3 { font-size: clamp(2.7rem, 13.8vw, 3.2rem); }
@@ -2241,6 +2360,7 @@ header {
 }
 
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .hero-artwork::after { animation: none; }
   .projects-container .project-globe-rotator { transition: none; }
   .projects-container .logos-slide { animation: none; }
 }
