@@ -1916,14 +1916,11 @@ header {
 /* Dedicated mobile composition */
 @media (max-width: 767px) {
   #HERO {
-    display: flex;
-    min-height: 100vh;
-    min-height: 100svh;
+    display: block;
+    min-height: max(500px, calc(100vh - (20px + 4vw)));
+    min-height: max(500px, calc(100svh - (20px + 4vw)));
     height: auto;
-    padding: calc(72px + env(safe-area-inset-top)) 20px max(18px, env(safe-area-inset-bottom));
-    flex-direction: column;
-    justify-content: space-evenly;
-    gap: clamp(10px, 2.5svh, 24px);
+    padding: 0;
     background: #050505;
   }
 
@@ -1933,80 +1930,56 @@ header {
     inset: 0;
     background: url('images/noise-block.png') top left;
     content: '';
-    opacity: .42;
+    opacity: .38;
     mix-blend-mode: screen;
     pointer-events: none;
   }
 
   .hero-role {
-    position: relative;
+    position: absolute;
     z-index: 7;
-    top: auto;
-    left: auto;
-    order: 1;
-    max-width: min(100%, 340px);
-    font-size: clamp(.68rem, 3vw, .82rem);
-    letter-spacing: .14em;
+    top: 37%;
+    left: 38%;
+    max-width: none;
+    font-size: clamp(.55rem, 2.35vw, .68rem);
+    letter-spacing: .08em;
     line-height: 1.5;
+    white-space: nowrap;
   }
 
   .hero-role span {
-    width: 34px;
+    width: 28px;
     height: 2px;
-    margin-bottom: 11px;
+    margin-bottom: 9px;
   }
 
   .hero-artwork {
     z-index: 1;
-    top: clamp(calc(112px + env(safe-area-inset-top)), calc(20svh + env(safe-area-inset-top)), calc(170px + env(safe-area-inset-top)));
-    right: -22%;
-    bottom: auto;
-    left: auto;
-    width: min(118vw, 480px);
+    top: calc(64px + env(safe-area-inset-top));
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    width: 100%;
     height: auto;
-    aspect-ratio: 533 / 392;
+    aspect-ratio: auto;
     background: none;
-    opacity: .7;
+    opacity: 1;
     transform: none;
     filter: none;
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 78%, rgba(0,0,0,.45) 91%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 58%, rgba(0,0,0,.35) 78%, transparent 100%);
-    -webkit-mask-position: center, center;
-    -webkit-mask-repeat: no-repeat, no-repeat;
-    -webkit-mask-size: 100% 100%, 100% 100%;
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 78%, rgba(0,0,0,.45) 91%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%, #000 58%, rgba(0,0,0,.35) 78%, transparent 100%);
-    mask-position: center, center;
-    mask-repeat: no-repeat, no-repeat;
-    mask-size: 100% 100%, 100% 100%;
-    mask-composite: intersect;
-  }
-
-  .hero-artwork::before,
-  .hero-artwork::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-    background: url('images/ETDC/brutalist weave.svg') center / contain no-repeat;
-  }
-
-  .hero-artwork::before {
-    filter: brightness(0) saturate(100%) invert(85%) sepia(50%) saturate(1250%) hue-rotate(110deg) brightness(95%) contrast(90%);
-  }
-
-  .hero-artwork::after {
-    filter: brightness(0) saturate(100%) invert(39%) sepia(82%) saturate(1750%) hue-rotate(208deg) brightness(82%) contrast(96%);
-    -webkit-mask: linear-gradient(115deg, transparent 18%, #000 43%, #000 62%, transparent 86%) 100% 50% / 220% 100% no-repeat;
-    mask: linear-gradient(115deg, transparent 18%, #000 43%, #000 62%, transparent 86%) 100% 50% / 220% 100% no-repeat;
-    animation: mobile-hero-weave-colour 16s cubic-bezier(.45,0,.55,1) infinite alternate;
-    will-change: filter, -webkit-mask-position, mask-position;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .hero-artwork img {
-    display: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 50%;
+    animation: mobile-hero-artwork-breathe 18s ease-in-out infinite alternate;
+    transform-origin: 58% 50%;
+    will-change: transform;
   }
 
   .hero-name .hero-name__first {
@@ -2015,8 +1988,8 @@ header {
     left: auto;
     color: #fff;
     background: none;
-    font-size: clamp(5.6rem, 29vw, 7.8rem);
-    line-height: .7;
+    font-size: clamp(3.2rem, 17vw, 4.6rem);
+    line-height: .72;
     opacity: 1;
     filter: none;
     mix-blend-mode: normal;
@@ -2037,8 +2010,8 @@ header {
     margin-top: -.02em;
     color: transparent;
     background: none;
-    font-size: clamp(5.6rem, 29vw, 7.8rem);
-    line-height: .7;
+    font-size: clamp(3.2rem, 17vw, 4.6rem);
+    line-height: .72;
     opacity: 1;
     filter: none;
     mix-blend-mode: normal;
@@ -2052,12 +2025,14 @@ header {
   }
 
   .hero-name {
-    position: relative;
+    position: absolute;
     z-index: 5;
-    inset: auto;
+    top: 52%;
+    right: auto;
+    bottom: auto;
+    left: 38%;
     display: block;
-    order: 2;
-    width: 100%;
+    width: auto;
     height: auto;
     margin-top: 0;
     font-family: bold, sans-serif;
@@ -2076,28 +2051,26 @@ header {
   }
 
   .hero-intro {
-    position: relative;
+    position: absolute;
     z-index: 9;
-    order: 3;
-    top: auto;
+    top: 71%;
     bottom: auto;
-    left: auto;
+    left: 38%;
     display: block;
-    width: min(76%, 330px);
+    width: 56%;
     margin-top: 0;
-    color: rgba(255, 255, 255, .82);
+    color: rgba(255, 255, 255, .9);
     font-family: Akshar, sans-serif;
-    font-size: clamp(1rem, 4.6vw, 1.18rem);
-    line-height: 1.48;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, .9);
+    font-size: clamp(.82rem, 3.6vw, .98rem);
+    line-height: 1.35;
+    text-shadow: none;
   }
 
   .hero-cta {
-    position: relative;
+    position: absolute;
     z-index: 10;
-    bottom: auto;
-    left: auto;
-    order: 4;
+    bottom: max(4%, env(safe-area-inset-bottom));
+    left: 38%;
     width: max-content;
     min-height: 44px;
     margin-top: 0;
@@ -2369,20 +2342,9 @@ header {
   }
 }
 
-@keyframes mobile-hero-weave-colour {
-  0% {
-    filter: brightness(0) saturate(100%) invert(45%) sepia(92%) saturate(1600%) hue-rotate(181deg) brightness(88%) contrast(94%);
-    -webkit-mask-position: 100% 50%;
-    mask-position: 100% 50%;
-  }
-  50% {
-    filter: brightness(0) saturate(100%) invert(39%) sepia(82%) saturate(1750%) hue-rotate(208deg) brightness(82%) contrast(96%);
-  }
-  100% {
-    filter: brightness(0) saturate(100%) invert(33%) sepia(75%) saturate(1550%) hue-rotate(235deg) brightness(84%) contrast(94%);
-    -webkit-mask-position: 0% 50%;
-    mask-position: 0% 50%;
-  }
+@keyframes mobile-hero-artwork-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.025); }
 }
 
 @media (max-width: 359px) {
@@ -2393,7 +2355,7 @@ header {
 }
 
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-  .hero-artwork::after { animation: none; }
+  .hero-artwork img { animation: none; }
   .projects-container .project-globe-rotator { transition: none; }
   .projects-container .logos-slide { animation: none; }
 }
